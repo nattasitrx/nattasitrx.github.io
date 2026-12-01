@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#edf0e4">
+  <meta name="description" content="สมุดคำศัพท์จีนตัวเต็มจากบทสนทนาและความทรงจำ เก็บข้อมูลไว้ในเบราว์เซอร์ของคุณ">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Chinese Words I Learned from You</title>
+  <link rel="icon" href="./butterfly.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css">
+  <script src="./core.js" defer></script><script src="./xlsx.js" defer></script><script src="./app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#today"><span class="brand-mark">字</span><span>WORDS FROM YOU<small>a little Chinese journal</small></span></a>
+    <div class="side-caption">สมุดบันทึกของฉัน</div>
+    <nav aria-label="เมนูหลัก">
+      <a href="#today" data-page="today"><span>☀</span> หน้าของวันนี้</a>
+      <a href="#vocabulary" data-page="vocabulary"><span>冊</span> คลังคำศัพท์ <b id="nav-count">0</b></a>
+      <a href="#study" data-page="study"><span>▱</span> ทบทวนคำศัพท์</a>
+      <a href="#quiz" data-page="quiz"><span>✎</span> ทดสอบความจำ</a>
+      <a href="#memories" data-page="memories"><span>♡</span> ความทรงจำ</a>
+      <a href="#import" data-page="import"><span>＋</span> นำเข้าคำใหม่</a>
+      <a href="#settings" data-page="settings"><span>⚙</span> ข้อมูลและการตั้งค่า</a>
+    </nav>
+    <div class="side-note"><img src="./butterfly.svg" alt="" width="52" height="44"><p>Every word has<br>a little story behind it.</p><span>每個字，都是一段回憶。</span></div>
+    <div class="local-label">⌂ ข้อมูลอยู่ในเครื่องของคุณ<small>ไม่มีบัญชี • ไม่มีการอัปโหลดแชต</small></div>
+  </aside>
+  <div class="shell"><header class="topbar"><span>我的中文小日記 <span class="top-separator">/</span> สมุดบันทึกภาษาจีนเล่มเล็ก</span><button class="button small" data-action="add">＋ เพิ่มคำศัพท์</button></header>
+  <main id="main" tabindex="-1"></main>
+  <footer>Made of words, little moments & a little courage. <span>慢慢來，一天五個字。 ค่อย ๆ เรียน วันละ 5 คำ</span></footer></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-body"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>กรุณาเปิด JavaScript เพื่อใช้สมุดคำศัพท์ ข้อมูลจะเก็บในเบราว์เซอร์ของคุณ</noscript>
+</body></html>
