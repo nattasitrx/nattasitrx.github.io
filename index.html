@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nattasit Rattanaphanit</title>
+<meta name="description" content="Hospital pharmacist and health informatics specialist who builds web apps, AI chatbots and games for pharmacy work and teaching.">
+<link rel="canonical" href="https://nattasitrx.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nattasitrx.github.io/">
+<meta property="og:title" content="Nattasit Rattanaphanit · Pharmacist who builds tools for better medicine use">
+<meta property="og:description" content="Hospital pharmacist and health informatics specialist: web apps, AI chatbots and games for pharmacy work and teaching.">
+<meta property="og:image" content="https://nattasitrx.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e7c66'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'%3ERx%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Anuphan:wght@400;600;700&family=Noto+Sans+TC:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE professional personal site for employers and admissions: confident, warm, precise
+   IDEA a capsule that opens into tools: a pharmacist who builds apps, games and drawings
+   PICTURE the white-coat portrait framed on the cobalt field, with capsule and chat stickers
+   COLOUR white ground, cobalt field, coral accent, sun tint for design work
+   TYPE Figtree 800 display, Anuphan / Noto Sans TC / Noto Sans JP by language
+   LAYOUT laptop: text left, portrait right, figures across; phone: name, portrait, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1311);--ink:light-dark(#111827,#eef3f1);--mut:light-dark(#4b5563,#a3b1ac);--line:light-dark(#e5e7eb,#24302c);--cob:light-dark(#0e7c66,#0b5e4d);--cobi:light-dark(#0e7c66,#4fd1ae);--cobt:light-dark(#f2f8f6,#101b18);--mint:light-dark(#e8f4f0,#13261f);--cor:#e8664a;--cori:light-dark(#c2410c,#ff9a7a);--cort:light-dark(#fff1ec,#2a1a16);--sun:light-dark(#fff6d6,#262314);--suni:light-dark(#8a6400,#f1cf63);--card:light-dark(#ffffff,#121a18)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter","Anuphan","Noto Sans TC",sans-serif;overflow-x:clip}
+html[lang=ja] body{font-family:"Inter","Noto Sans JP","Anuphan",sans-serif}
+h1,h2,h3,.brand,.stats b,.route b{font-family:"Space Grotesk","Anuphan","Noto Sans TC",sans-serif}
+html[lang=ja] h1,html[lang=ja] h2,html[lang=ja] h3{font-family:"Space Grotesk","Noto Sans JP",sans-serif}
+html[lang=th] h1,html[lang=th] h2,html[lang=th] h3,html[lang=th] .brand{font-family:"Anuphan",sans-serif}
+html[lang=th] body{font-family:"Anuphan","Inter",sans-serif;line-height:1.7}
+a{color:inherit}
+img{max-width:100%}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:10px max(5vw,16px)}
+.brand{font-weight:700;font-size:19px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.brand i{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--cob);color:#fff;font-style:normal;font-size:15px;font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.links a{text-decoration:none;color:var(--mut);font-weight:500;padding:8px 0;font-size:15px}
+.links a:hover{color:var(--ink)}
+.langs{display:flex;background:var(--cobt);border-radius:999px;padding:3px}
+.langs button{font:600 14px/1 inherit;color:var(--mut);background:none;border:0;border-radius:999px;min-width:44px;height:36px;padding:0 10px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--cob);color:#fff}
+:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+.hero{background:var(--bg);color:var(--ink)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px 64px;align-items:center}
+.chipnow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--cobi);background:var(--mint);padding:7px 14px;border-radius:999px;margin:0 0 20px}
+.chipnow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cobi)}
+h1{font-size:clamp(40px,5.6vw,72px);line-height:1.03;letter-spacing:-.03em;margin:0;font-weight:700;text-wrap:balance}
+html[lang=th] h1{line-height:1.25;letter-spacing:0;font-size:clamp(36px,4.8vw,60px)}
+.who{font-weight:600;font-size:17px;margin:18px 0 0;color:var(--ink)}
+.who span{color:var(--mut);font-weight:500}
+.intro{font-size:18px;line-height:1.65;color:var(--mut);max-width:58ch;margin:12px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:12px;font-weight:600;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-size:16px;font-family:inherit}
+.btn.solid{background:var(--cob);color:#fff}
+footer .btn.solid{background:#fff;color:#0b3b31}
+footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+footer .intro{color:rgba(255,255,255,.85)}
+.btn.solid:hover{filter:brightness(1.08)}
+.btn.ghost{background:none;color:var(--ink);border-color:light-dark(#d1d5db,#33413c)}
+.btn.ghost:hover{background:var(--cobt)}
+.portrait{position:relative;width:100%;max-width:480px;justify-self:end}
+.portrait .frame{position:relative;border-radius:28px;height:clamp(380px,40vw,520px);background:radial-gradient(120% 90% at 70% 15%,#1fa386 0%,#0e7c66 45%,#0a4f42 100%);clip-path:inset(-30% 0 0 0 round 28px);margin-top:clamp(40px,5vw,70px)}
+.portrait .frame::before{content:"";position:absolute;inset:0;border-radius:28px;background:radial-gradient(circle at 78% 22%,transparent 0 22%,rgba(255,255,255,.09) 22.4% 23%,transparent 23.4% 34%,rgba(255,255,255,.07) 34.4% 35%,transparent 35.4%),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/28px 28px}
+.portrait img{position:absolute;left:50%;bottom:-16%;height:128%;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 18px 30px rgba(0,0,0,.28))}
+.badge{position:absolute;left:20px;bottom:20px;background:var(--card);border-radius:14px;padding:12px 16px;box-shadow:0 10px 30px rgba(17,24,39,.14)}
+.badge small{display:block;font-size:13px;color:var(--mut)}
+.badge b{font-size:15px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:24px 0 24px 28px;border-left:1px solid var(--line)}
+.stats div:first-child{padding-left:0;border-left:0}
+.stats b{display:block;font-size:clamp(32px,3.6vw,44px);line-height:1.1;font-weight:700}
+.stats span{font-size:15px;color:var(--mut)}
+h2{font-size:clamp(30px,3.6vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:800;text-wrap:balance}
+html[lang=th] h2{line-height:1.3;letter-spacing:0}
+h3.sub{font-size:21px;margin:0 0 14px;line-height:1.3}
+.lede{color:var(--mut);margin:0 0 26px;max-width:68ch;font-size:17px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:26px}
+.head .lede{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 15px/1 inherit;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip{border-color:light-dark(#d1d5db,#33413c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 18px 40px -24px rgba(10,20,60,.35);transform:translateY(-2px)}
+.cover{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.shot{position:relative;display:block;width:100%;padding:0;border:0;background:#0b1020;cursor:zoom-in;aspect-ratio:16/9;overflow:hidden}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .3s}
+.shot:hover img{transform:scale(1.04)}
+.shot:focus-visible{outline:3px solid var(--cor);outline-offset:-3px}
+.count{position:absolute;right:10px;bottom:10px;background:rgba(10,14,30,.8);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.cbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.tag{font-weight:600;font-size:13px;color:var(--cobi)}
+.t-game{color:var(--cobi)}
+.t-app{color:var(--cobi)}
+.t-design{color:var(--cobi)}
+.card h3{margin:0;font-size:20px;line-height:1.25}
+.card p{margin:0;font-size:15.5px}
+.note{font-size:14px;color:var(--mut)}
+.go{margin-top:auto;padding-top:6px}
+.go a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;color:var(--cobi);text-decoration:none}
+.go a:hover{text-decoration:underline}
+.alt{background:var(--cobt)}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px 56px}
+.pmeta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.pmeta span{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+.pmeta span b{color:var(--cobi)}
+.eaf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:end;margin-bottom:18px}
+.lvl{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 20px 10px;border-top:6px solid var(--lc)}
+.lvl.l1{--lc:#3b9fd8}.lvl.l2{--lc:var(--cobi)}.lvl.l3{--lc:var(--cori)}
+.lvl header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.lvl header b{font-family:"Space Grotesk","Anuphan",sans-serif;font-size:20px}
+.lvl header em{font-style:normal;font-weight:700;font-size:14px;color:var(--lc);white-space:nowrap}
+.lvl ol{list-style:none;margin:0;padding:0}
+.lvl li{position:relative;padding:12px 0 12px 44px;border-top:1px solid var(--line)}
+.lvl li:first-child{border-top:0}
+.lvl li::before{content:attr(data-n);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 14px "Space Grotesk",sans-serif;color:var(--lc);border:3px solid var(--lc);box-sizing:border-box;background:var(--card)}
+.lvl li strong{display:block;font-weight:600;line-height:1.4}
+.lvl li small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.lvl li .alt2{display:block;margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--mint);font-size:14px;color:var(--mut)}
+.lvl li .st{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--lc);color:var(--bg);vertical-align:2px}
+.lvl li.done::before{background:var(--lc);color:var(--bg)}
+.lvl li.done .st{background:var(--line);color:var(--mut)}
+.lvl .end{margin:4px 0 10px;padding:10px 12px;border-radius:12px;border:2px dashed var(--lc);font-weight:700;text-align:center;font-size:15px}
+@media(min-width:901px){.eaf .l1{margin-top:120px}.eaf .l2{margin-top:60px}}
+@media(max-width:900px){.eaf{grid-template-columns:minmax(0,1fr)}}
+.pathgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 44px;align-items:center;margin:8px 0 40px}
+.pmap{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.pmap svg{display:block;width:100%;height:auto}
+.pmap .land{fill:light-dark(#eceff1,#1b2421);stroke:var(--card);stroke-width:1.5}
+.pmap .hi{fill:var(--mint);stroke:var(--cobi);stroke-width:1.5}
+.pmap .inbg{fill:var(--card);stroke:var(--line);stroke-width:2}
+.pmap .lead{fill:none;stroke:var(--mut);stroke-width:1.5;stroke-dasharray:4 5;opacity:.6}
+.pmap .zbox{fill:none;stroke:var(--cobi);stroke-width:2.5}
+.pmap .trip{fill:none;stroke:var(--cori);stroke-width:3;stroke-dasharray:8 7;stroke-linecap:round}
+.pmap text{font:700 22px "Space Grotesk","Anuphan","Noto Sans TC","Noto Sans JP",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:6px;stroke-linejoin:round}
+.pmap .cty{font-size:20px;letter-spacing:.14em;text-transform:uppercase;fill:var(--mut);font-weight:600}
+.pmap .ref{font-size:18px;fill:var(--mut);font-weight:600}
+.pmap .pin circle{fill:var(--bg);stroke:var(--cobi);stroke-width:4;transition:fill .15s}
+.pmap .pin text{font-size:16px;fill:var(--cobi);stroke:none;text-anchor:middle;dominant-baseline:central}
+.pmap .pin.on circle{fill:var(--cobi)}.pmap .pin.on text{fill:var(--bg)}
+.pmap .pin{cursor:pointer}.pmap .dot{fill:var(--cobi)}.pmap .dot.on{fill:var(--cori)}
+.pathgrid .route{grid-template-columns:minmax(0,1fr);gap:18px;margin:0;counter-reset:st}
+.pathgrid .route::before{display:block;left:15px;right:auto;top:18px;bottom:18px;width:4px;height:auto}
+.pathgrid .route li{padding:0 0 0 52px;counter-increment:st;cursor:default;border-radius:12px}
+.pathgrid .route li::before{content:counter(st);box-sizing:border-box;width:34px;height:34px;border-width:4px;display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif;color:var(--cobi);transition:background .15s}
+.pathgrid .route li.on::before{background:var(--cobi);color:var(--bg)}
+.pathgrid .route li:last-child::before{background:var(--bg);color:var(--cobi)}
+.pathgrid .route li:last-child.on::before{background:var(--cobi);color:var(--bg)}
+.pathgrid .route b{font-size:20px}
+@media(max-width:900px){.pathgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pmap text{font-size:34px;stroke-width:8px}.pmap .cty,.pmap .ref{font-size:27px}.pmap .pin circle{r:22px}.pmap .pin text{font-size:24px}.pmap text{font-size:32px}.pmap{border-radius:14px}}
+.route{list-style:none;margin:8px 0 40px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;position:relative}
+.route::before{content:"";position:absolute;left:12px;right:12px;top:11px;height:4px;border-radius:2px;background:var(--line)}
+.route li{position:relative;padding-top:38px}
+.route li::before{content:"";position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--bg);border:6px solid var(--cobi)}
+.route li:last-child::before{background:var(--cobi)}
+.route b{display:block;font-size:22px;line-height:1.2}
+.route .yr{font-weight:700;color:var(--cobi);font-size:14px}
+
+.route span{display:block;color:var(--mut);font-size:15px}
+.str{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:40px}
+.str div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px;border-top:5px solid var(--cobi)}
+.str div:nth-child(2){border-top-color:light-dark(#14a37f,#38c79f)}
+.str div:nth-child(3){border-top-color:light-dark(#0b5e4d,#7fe0c4)}
+.str b{display:block;font-size:18px;line-height:1.3;margin-bottom:6px}
+.str p{margin:0;color:var(--mut);font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px 48px;align-items:start}
+.tools{display:grid;gap:12px}
+.tools div{display:grid;grid-template-columns:12em minmax(0,1fr);gap:8px 16px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.tools div:last-child{border-bottom:0}
+.tools em{font-style:normal;font-weight:700;font-size:15px;color:var(--mut)}
+.tools span{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600;margin:3px 6px 3px 0}
+.fun{display:block;width:100%;height:auto;background:var(--cobt);border-bottom:1px solid var(--line)}
+.fun .tbl{fill:var(--cobi)}.fun .net{stroke:var(--card);stroke-width:2}.fun .leg{stroke:var(--mut);stroke-width:3}
+.fun .ball{fill:#f59e0b}.fun .shadow{fill:var(--ink);opacity:.12}
+.fun .pr{fill:var(--cori)}.fun .pb{fill:var(--ink)}.fun .hd{fill:light-dark(#c8a27a,#a8825c)}
+.fun .die rect{fill:var(--card);stroke:var(--ink);stroke-width:2.5}.fun .die circle{fill:var(--ink)}
+.fun .mp{fill:var(--cori)}.fun .pw{fill:#3b9fd8}.fun .cube{fill:var(--suni)}
+.fun .hop{transform-box:fill-box;transform-origin:50% 100%;animation:hop 1.8s cubic-bezier(.3,.7,.4,1) infinite}
+.fun .hop.d2{animation-delay:.3s}.fun .hop.d3{animation-delay:.6s}.fun .hop.d4{animation-delay:.9s}
+.fun .spin{transform-box:fill-box;transform-origin:50% 50%;animation:spin 1.8s cubic-bezier(.3,.7,.4,1) infinite .6s}
+@keyframes hop{0%,55%,100%{transform:translateY(0) scale(1,1)}8%{transform:translateY(0) scale(1.12,.86)}25%{transform:translateY(-22px) scale(.94,1.06)}45%{transform:translateY(0) scale(1.08,.92)}}
+@keyframes spin{0%,20%{transform:rotate(0)}45%,100%{transform:rotate(180deg)}}
+.chipnow::before{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--cobi) 45%,transparent)}50%{box-shadow:0 0 0 6px transparent}}
+.pmap .trip{animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-30}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.fun .hop,.fun .spin,.chipnow::before,.pmap .trip{animation:none}.rv{opacity:1;transform:none;transition:none}}
+.beyond{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.beyond .shot{aspect-ratio:4/3}
+.beyond .in{padding:16px 18px 20px}
+.beyond p{margin:6px 0 0;color:var(--mut)}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--cobi)}
+.tl li{position:relative;padding:0 0 22px 22px}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--cobi)}
+.tl li.hot::before{background:var(--cobi);border-color:var(--cobi)}
+.tl .yr{font-weight:700;font-size:14px;color:var(--cobi);white-space:nowrap}
+.tl li.hot .yr{color:var(--cobi)}
+.tl b{display:block;font-size:17px;line-height:1.35}
+.tl span{color:var(--mut);font-size:15px}
+.tl .also{display:block;margin-top:4px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:20px}
+.box ul{margin:0;padding:0;list-style:none}
+.box li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.box li:first-child{border-top:0;padding-top:0}
+.box .y{font-weight:700;color:var(--cobi);white-space:nowrap;font-variant-numeric:tabular-nums}
+.box .y:empty{display:none}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:18px}
+.strip .shot{aspect-ratio:4/3;border-radius:12px}
+.wide .shot{aspect-ratio:16/9;border-radius:16px;margin-bottom:22px}
+.talks{list-style:none;margin:0;padding:0}
+.talks li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.talks .d{font-weight:700;color:var(--cobi);white-space:nowrap;font-variant-numeric:tabular-nums}
+.talks b{display:block;line-height:1.4}
+.talks span{color:var(--mut);font-size:15px}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--cobi)}
+.kind{font-size:13px;font-weight:700;color:var(--cori);display:block}
+footer{background:light-dark(#0b3b31,#08221c);color:#fff}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+.mail{font-size:clamp(22px,3vw,34px);font-weight:800;word-break:break-all;text-decoration:none}
+.small{font-size:14px;opacity:.8;margin-top:30px}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(1200px,96vw);width:100%;color:#fff}
+dialog.lb::backdrop{background:rgba(8,10,20,.9)}
+.lbfig{margin:0;background:#000;border-radius:12px;overflow:hidden;touch-action:pan-y}
+.lbfig img{display:block;width:100%;max-height:78vh;object-fit:contain}
+.lbbar{display:flex;align-items:center;gap:10px;padding:12px 2px 0}
+.lbcap{flex:1;font-size:16px}
+.lbn{font-size:14px;opacity:.8;white-space:nowrap}
+.lbbtn{min-width:44px;height:44px;border-radius:999px;border:2px solid #fff;background:rgba(255,255,255,.08);color:#fff;font:700 18px/1 inherit;cursor:pointer}
+.lbbtn:hover{background:rgba(255,255,255,.2)}
+.lbbtn[hidden]{display:none}
+@media(max-width:1000px){.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.route::before{display:none}.str{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hgrid,.cols,.two{grid-template-columns:minmax(0,1fr)}.portrait{justify-self:start}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{padding:20px 0 20px 18px}.stats div:nth-child(odd){padding-left:0;border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}.links{display:none}.talks li{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:minmax(0,1fr)}.hero .txt{display:contents}.hgrid{display:flex;flex-direction:column;align-items:stretch}.hgrid .top{order:1}.hgrid .portrait{order:2;align-self:center}.hgrid .bot{order:3}.route{grid-template-columns:minmax(0,1fr);gap:18px}.route::before{display:block;left:12px;right:auto;top:12px;bottom:12px;width:4px;height:auto}.route li{padding:0 0 0 44px}.str{grid-template-columns:minmax(0,1fr)}.tools div{grid-template-columns:minmax(0,1fr)}.lbbar{flex-wrap:wrap}.lbcap{flex:1 1 100%;order:-1}.lbn{margin-right:auto}.portrait{justify-self:center}}
+
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><i aria-hidden="true">Rx</i><span id="brandName">Nattasit Rattanaphanit</span></a>
+  <div class="links"><a href="#work" data-k="nWork">Work</a><a href="#about" data-k="nAbout">About</a><a href="#exp" data-k="nExp">Experience</a><a href="#plan" data-k="nPlan">Plan</a><a href="#talks" data-k="nTalks">Talks</a><a href="#contact" data-k="nContact">Contact</a></div>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" id="l-th" data-lang="th" aria-pressed="false">ไทย</button>
+    <button type="button" id="l-en" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" id="l-zh" data-lang="zh" aria-pressed="false">中文</button>
+    <button type="button" id="l-ja" data-lang="ja" aria-pressed="false">日本語</button>
+  </div>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div class="hgrid">
+    <div class="txt">
+      <div class="top">
+        <p class="chipnow" data-k="nowAt">Now at Kaohsiung Medical University, Taiwan</p>
+        <h1 data-k="headline">Pharmacist who builds tools for better medicine use.</h1>
+        <p class="who"><span id="name">Nattasit Rattanaphanit</span> · <span data-k="role">Pharmacist · Health informatics · Game and web app maker</span></p>
+      </div>
+      <div class="bot">
+        <p class="intro" data-k="intro">Hospital pharmacist since 2017. I build web apps for pharmacy work, AI chatbots and games that teach people about medicines, and I illustrate for health communication.</p>
+        <div class="btns">
+          <a class="btn solid" href="#work" data-k="bWork">See my work</a>
+          <a class="btn ghost" href="#contact" data-k="bMail">Contact me</a>
+        </div>
+      </div>
+    </div>
+    <div class="portrait">
+      <div class="frame"><img src="img/me-cut.webp" alt="Nattasit Rattanaphanit in a white pharmacist coat"></div>
+      <div class="badge"><small data-k="badge1">Ban Mi Hospital, Thailand</small><b data-k="badge2">Pharmacist (Professional Level)</b></div>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<section class="band" id="work"><div class="wrap">
+  <div class="head">
+    <div><h2 data-k="workH">Selected work</h2><p class="lede" data-k="workP">Games and tools you can open and try, plus research and design work.</p></div>
+    <div class="chips" role="group" aria-label="Filter" id="chips"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band alt" id="about"><div class="wrap">
+  <h2 data-k="aboutH">About me</h2>
+  <p class="lede" data-k="aboutP"></p>
+  <h3 class="sub" data-k="pathH">My path</h3>
+  <div class="pathgrid"><figure class="pmap" id="pmap"></figure><ol class="route" id="route"></ol></div>
+  <h3 class="sub" data-k="strH">What I bring</h3>
+  <div class="str" id="str"></div>
+  <div class="two">
+    <div><h3 class="sub" data-k="toolsH">Tools I use</h3><div class="tools" id="tools"></div></div>
+    <div class="beyond" id="beyond"></div>
+  </div>
+</div></section>
+
+<section class="band" id="exp"><div class="wrap cols">
+  <div>
+    <h2 data-k="expH">Experience</h2>
+    <p class="lede" data-k="expP">Hospital pharmacy practice, regional pharmacy IT work and pharmacy education.</p>
+    <div class="wide" id="teamPic"></div>
+    <ul class="tl" id="tl"></ul>
+  </div>
+  <div>
+    <div class="box"><h3 class="sub" data-k="eduH">Education</h3><ul id="edu"></ul></div>
+    <div class="box"><h3 class="sub" data-k="awdH">Awards and certificates</h3><div class="strip" id="awdPics"></div><ul id="awd"></ul></div>
+    <div class="box"><h3 class="sub" data-k="lngH">Languages</h3><p style="margin:0" data-k="lngs">Thai (native) · English · Japanese (JLPT N4)</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="plan"><div class="wrap">
+  <div class="head"><div><h2 data-k="planH">Development plan</h2><p class="lede" data-k="planP"></p></div></div>
+  <div class="pmeta" id="pmeta"></div>
+  <div class="eaf" id="eaf"></div>
+  <p class="note" data-k="planNote"></p>
+</div></section>
+
+<section class="band" id="talks"><div class="wrap cols">
+  <div>
+    <h2 data-k="talkH">Teaching and talks</h2>
+    <p class="lede" data-k="talkP">Invited lecturer for pharmacy students and pharmacists, mainly on IT, AI and data in medication management.</p>
+    <div class="strip" id="talkPics"></div>
+    <ul class="talks" id="talkList"></ul>
+    <details><summary id="moreSum">Earlier workshops</summary><ul class="talks" id="olderList"></ul></details>
+  </div>
+  <div>
+    <div class="box"><h3 class="sub" data-k="presH">Conference presentations</h3><ul id="pres"></ul></div>
+    <div class="box"><h3 class="sub" data-k="pubH">Publication</h3><p style="margin:0" id="pub"></p></div>
+    <div class="box"><h3 class="sub" data-k="advH">Student project advisor</h3><p style="margin:0" data-k="adv"></p></div>
+  </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <h2 data-k="conH">Get in touch</h2>
+      <p class="intro" data-k="conP">Open to roles in pharmacy informatics, digital health and pharmacy education, and to graduate study.</p>
+      <a class="mail" href="mailto:nattasitrx@gmail.com">nattasitrx@gmail.com</a>
+    </div>
+    <div class="btns">
+      <button type="button" class="btn solid" id="copy" data-k="copy">Copy email</button>
+      <a class="btn ghost" href="https://github.com/nattasitrx" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="https://www.instagram.com/aomteee/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+  <p class="small">© 2026 Nattasit Rattanaphanit</p>
+</div></footer>
+
+<dialog class="lb" id="lb" aria-label="Photos">
+  <figure class="lbfig"><img id="lbImg" alt=""></figure>
+  <div class="lbbar">
+    <button type="button" class="lbbtn" id="lbPrev" aria-label="Previous">‹</button>
+    <div class="lbcap" id="lbCap"></div>
+    <span class="lbn" id="lbN"></span>
+    <button type="button" class="lbbtn" id="lbNext" aria-label="Next">›</button>
+    <button type="button" class="lbbtn" id="lbClose" aria-label="Close">×</button>
+  </div>
+</dialog>
+<script>
+{
+
+const T=(en,th,zh,ja)=>({en,th,zh,ja});
+const UI={
+nWork:T("Work","ผลงาน","作品","作品"),
+headline:T("Pharmacist who builds tools for better medicine use.","เภสัชกรที่สร้างเครื่องมือ เพื่อการใช้ยาที่ดีขึ้น","打造工具、讓用藥更好的藥師。","より良い薬の使い方のために、ツールを作る薬剤師。"),
+nowAt:T("Now at Kaohsiung Medical University, Taiwan","ตอนนี้อยู่ที่มหาวิทยาลัยการแพทย์เกาสง ไต้หวัน","目前在台灣高雄醫學大學","現在、台湾・高雄医学大学に在籍"),
+badge1:T("Ban Mi Hospital, Thailand","โรงพยาบาลบ้านหมี่ ประเทศไทย","泰國 Ban Mi 醫院","タイ・バーンミー病院"),
+badge2:T("Pharmacist (Professional Level)","เภสัชกรชำนาญการ","專業級藥師","薬剤師（専門職級）"),
+sHosp:T("hospitals used my web app","โรงพยาบาลใช้เว็บแอปของผม","家醫院使用我的網頁應用","病院が私のWebアプリを利用"),nPlan:T("Plan","แผนพัฒนา","發展計畫","育成計画"),
+planH:T("Development plan","แผนพัฒนาตนเอง","職涯發展計畫","キャリア育成計画"),
+planP:T("As a HiPPS talent of the Office of the Permanent Secretary, Ministry of Public Health, I follow an Experience Accumulation Framework (EAF): a planned rotation through hospital, national and international digital health work.","ในฐานะข้าราชการผู้มีผลสัมฤทธิ์สูง (HiPPS) ของสำนักงานปลัดกระทรวงสาธารณสุข ผมมีกรอบสั่งสมประสบการณ์ (EAF) เป็นการหมุนเวียนงานด้านสุขภาพดิจิทัล ทั้งระดับโรงพยาบาล ระดับประเทศ และต่างประเทศ","作為泰國衛生部常務次長辦公室的高績效潛力人才（HiPPS），我依循「經驗累積架構」（EAF），在醫院、國家與國際層級的數位健康單位輪調歷練。","タイ保健省次官事務局のHiPPS（高業績・高潜在力人材）として、経験蓄積フレームワーク（EAF）に沿い、病院・国・海外のデジタルヘルス分野をローテーションで経験します。"),
+planNote:T("Durations follow the plan as of 27 July 2026 and may be adjusted by the ministry's Talent Unit.","ระยะเวลาตามแผน ณ วันที่ 27 กรกฎาคม 2569 อาจปรับได้ตามความเห็นของคณะกรรมการ (Talent Unit)","各階段時間依2026年7月27日的計畫，可能由衛生部人才小組（Talent Unit）調整。","期間は2026年7月27日時点の計画で、保健省のTalent Unitにより調整される場合があります。"),
+nAbout:T("About","เกี่ยวกับผม","關於我","自己紹介"),nExp:T("Experience","ประสบการณ์","經歷","経歴"),nTalks:T("Talks","บรรยาย","演講","講演"),nContact:T("Contact","ติดต่อ","聯絡","連絡先"),
+role:T("Pharmacist · Health informatics · Game and web app maker","เภสัชกร · สารสนเทศทางสุขภาพ · นักสร้างเกมและเว็บแอป","藥師 · 健康資訊學 · 遊戲與網頁應用開發者","薬剤師・医療情報学・ゲーム／Webアプリ開発"),
+intro:T("Hospital pharmacist since 2017. I build web apps for pharmacy work, AI chatbots and games that teach people about medicines, and I illustrate for health communication.","เภสัชกรโรงพยาบาลตั้งแต่ปี 2560 สร้างเว็บแอปสำหรับงานเภสัชกรรม แชทบอท AI และเกมที่สอนเรื่องยา รวมถึงวาดภาพประกอบและอินโฟกราฟิกเพื่อการสื่อสารสุขภาพ","自2017年起擔任醫院藥師。我開發藥事工作用的網頁應用、AI聊天機器人，以及讓大眾認識藥物的遊戲，也從事健康傳播的插畫與資訊圖表設計。","2017年から病院薬剤師として勤務。薬剤業務のためのWebアプリ、AIチャットボット、薬について学べるゲームを開発し、健康コミュニケーションのためのイラストやインフォグラフィックも制作しています。"),
+bWork:T("See my work","ดูผลงาน","查看作品","作品を見る"),bMail:T("Contact me","ติดต่อ","聯絡我","連絡する"),
+sYears:T("years as a pharmacist","ปีในวิชาชีพเภสัชกร","年藥師經歷","年の薬剤師経験"),sWorks:T("projects","ผลงาน","項作品","件の作品"),sTalks:T("talks and workshops","ครั้งที่เป็นวิทยากร","場演講與工作坊","回の講演・研修"),sPres:T("conference presentations","ผลงานนำเสนอวิชาการ","場學術發表","件の学会発表"),
+workH:T("Selected work","ผลงานที่ผ่านมา","精選作品","主な作品"),workP:T("Games and tools you can open and try, plus research and design work.","เกมและเครื่องมือที่กดเข้าไปลองได้จริง พร้อมงานวิจัยและงานออกแบบ","可直接開啟試玩的遊戲與工具，以及研究與設計作品。","実際に開いて試せるゲームやツール、研究・デザインの仕事です。"),
+fAll:T("All","ทั้งหมด","全部","すべて"),fGame:T("Games","เกม","遊戲","ゲーム"),fApp:T("Apps & AI","แอปและ AI","應用與AI","アプリ・AI"),fDesign:T("Design","งานออกแบบ","設計","デザイン"),
+play:T("Play now","เล่นเลย","開始遊玩","遊んでみる"),open:T("Open the app","เปิดแอป","開啟應用","アプリを開く"),read:T("Read the paper","อ่านบทความ","閱讀論文","論文を読む"),
+expH:T("Experience","ประสบการณ์การทำงาน","工作經歷","職歴"),expP:T("Hospital pharmacy practice, regional pharmacy IT work and pharmacy education.","งานเภสัชกรรมโรงพยาบาล งานสารสนเทศเภสัชกรรมระดับเขต และการศึกษาเภสัชศาสตร์","醫院藥事實務、區域藥事資訊工作與藥學教育。","病院薬剤業務、地域の薬剤IT業務、薬学教育。"),
+now:T("now","ปัจจุบัน","至今","現在"),
+eduH:T("Education","การศึกษา","學歷","学歴"),awdH:T("Awards and certificates","รางวัลและใบรับรอง","獲獎與證照","受賞・資格"),lngH:T("Languages","ภาษา","語言","言語"),
+lngs:T("Thai (native) · English · Japanese (JLPT N4)","ไทย (ภาษาแม่) · อังกฤษ · ญี่ปุ่น (JLPT N4)","泰語（母語）・英語・日語（JLPT N4）","タイ語（母語）・英語・日本語（JLPT N4）"),
+talkH:T("Teaching and talks","การบรรยายและการสอน","教學與演講","講義・講演"),talkP:T("Invited lecturer for pharmacy students and pharmacists, mainly on IT, AI and data in medication management.","วิทยากรให้นักศึกษาเภสัชศาสตร์และเภสัชกร เน้นเทคโนโลยีสารสนเทศ AI และการใช้ข้อมูลในระบบยา","受邀為藥學系學生與藥師授課，主題以資訊科技、AI與數據應用於藥物管理為主。","薬学生や薬剤師を対象に、薬物管理におけるIT・AI・データ活用を中心に講義しています。"),
+more:T("Earlier workshops","การอบรมก่อนหน้านี้","更早的工作坊","以前の研修"),
+presH:T("Conference presentations","การนำเสนอผลงานวิชาการ","學術發表","学会発表"),pubH:T("Publication","ผลงานตีพิมพ์","期刊論文","論文"),
+advH:T("Student project advisor","อาจารย์ที่ปรึกษาโครงการนักศึกษา","學生專題指導","学生プロジェクト指導"),
+adv:T("Advised 7 pharmacy student internship projects at Ban Mi Hospital (2017–2020), on topics such as look-alike sound-alike drug errors, pre-dispensing errors, outpatient waiting time and rational antibiotic use.","ที่ปรึกษาโครงการฝึกงานของนักศึกษาเภสัชศาสตร์ 7 โครงการที่โรงพยาบาลบ้านหมี่ (2560–2563) เช่น ความคลาดเคลื่อนจากยา LASA ความคลาดเคลื่อนก่อนจ่ายยา ระยะเวลารอรับยาผู้ป่วยนอก และการใช้ยาปฏิชีวนะอย่างสมเหตุผล","2017–2020年於 Ban Mi 醫院指導7項藥學系學生實習專題，主題包括外觀或讀音相似藥品（LASA）錯誤、調劑前錯誤、門診候藥時間及抗生素合理使用。","2017〜2020年にバーンミー病院で薬学生の実習プロジェクト7件を指導。類似名称・外観薬（LASA）の過誤、調剤前エラー、外来待ち時間、抗菌薬の適正使用などがテーマ。"),
+conH:T("Get in touch","ติดต่อ","聯絡我","お問い合わせ"),conP:T("Open to roles in pharmacy informatics, digital health and pharmacy education, and to graduate study.","ยินดีพูดคุยเรื่องงานด้านสารสนเทศเภสัชกรรม สุขภาพดิจิทัล การศึกษาเภสัชศาสตร์ และการศึกษาต่อ","歡迎洽談藥事資訊、數位健康與藥學教育相關職位，以及研究所進修機會。","薬剤情報学・デジタルヘルス・薬学教育分野のお仕事や、大学院進学のご相談を歓迎します。"),
+photos:T("photos","รูป","張圖","枚"),view:T("View screenshots","ดูรูปตัวอย่าง","查看截圖","スクリーンショットを見る"),
+aboutH:T("About me","เกี่ยวกับผม","關於我","自己紹介"),
+aboutP:T("A hospital pharmacist who builds tools, teaches and draws, now learning at Kaohsiung Medical University in Taiwan.","เภสัชกรโรงพยาบาลที่ชอบสร้างเครื่องมือ สอน และวาดภาพ ตอนนี้กำลังเรียนรู้อยู่ที่มหาวิทยาลัยการแพทย์เกาสง ไต้หวัน","一位會做工具、教學、也畫畫的醫院藥師，目前在台灣高雄醫學大學學習。","ツールを作り、教え、絵も描く病院薬剤師。現在は台湾の高雄医学大学で学んでいます。"),
+pathH:T("My path","เส้นทางของผม","一路走來","これまでの道のり"),strH:T("What I bring","จุดแข็งของผม","我的強項","強み"),toolsH:T("Tools I use","เครื่องมือที่ใช้","常用工具","使っているツール"),
+beyondH:T("Beyond work","นอกเวลางาน","工作之外","仕事以外では"),
+beyondP:T("Board games (I have a room just for them), table tennis, anime and exploring new places.","บอร์ดเกม (มีห้องบอร์ดเกมของตัวเอง) ปิงปอง อนิเมะ และการออกไปเที่ยวที่ใหม่ๆ","桌遊（我有一間專門的桌遊室）、桌球、動漫，還有探索新地方。","ボードゲーム（専用の部屋があります）、卓球、アニメ、そして新しい場所を訪ねること。"),
+photosH:T("Photos","รูปภาพ","照片","写真"),
+copy:T("Copy email","คัดลอกอีเมล","複製電子郵件","メールをコピー"),copied:T("Copied","คัดลอกแล้ว","已複製","コピーしました")
+};
+const CAT={game:"fGame",app:"fApp",design:"fDesign"};
+const WORKS=[
+{id:"rx",cat:"game",y:"2026",link:"https://nattasitrx.github.io/rx-please/",lk:"play",
+ t:T("Rx, Please!","ร้านยาทันใจ (Rx, Please!)","Rx, Please!（ร้านยาทันใจ）","Rx, Please!（ร้านยาทันใจ）"),
+ d:T("A cute, fast-paced pharmacy game in the style of cooking games: serve each customer the right medicine before time runs out. Made to raise public awareness of medicines and to use as teaching material in pharmacy faculties.","เกมร้านยาสไตล์เกมทำอาหาร น่ารักและต้องแข่งกับเวลา ผู้เล่นต้องจ่ายยาให้ลูกค้าแต่ละคนให้ถูกก่อนหมดเวลา ทำขึ้นเพื่อให้คนทั่วไปรู้จักยามากขึ้น และใช้เป็นสื่อการสอนในคณะเภสัชศาสตร์","以料理遊戲風格打造的可愛快節奏藥局遊戲：在時間內把正確的藥交給每位顧客。目的在提升大眾對藥物的認識，並作為藥學系的教學素材。","料理ゲーム風のかわいくテンポの速い薬局ゲーム。時間内にお客さんへ正しい薬を渡します。薬への理解を広め、薬学部の教材として使うことを目指しています。"),
+ n:T("In development · Thai version first","กำลังพัฒนา · เปิดตัวภาษาไทยก่อน","開發中・先推出泰文版","開発中・まずタイ語版を公開")},
+{id:"pd",cat:"game",y:"2026",link:"https://nattasitrx.github.io/pharma_detective/",lk:"play",
+ t:T("Pharma Detective","นักสืบเภสัช (Pharma Detective)","Pharma Detective 藥師偵探","Pharma Detective（藥師偵探）"),
+ d:T("Mystery cases drawn from home-care pharmacy practice. Students work through each case to solve it, and instructors review their answers on built-in instructor pages.","เกมไขคดีปริศนาจากงานเภสัชกรรมเยี่ยมบ้าน นักศึกษาสืบหาคำตอบในแต่ละเคส และอาจารย์ตรวจคำตอบได้จากหน้าสำหรับผู้สอน","以居家藥事照護為背景的推理遊戲。學生逐一破解案件，教師可在內建的教師頁面檢閱答案。","在宅訪問の薬剤業務を舞台にした謎解きゲーム。学生が各ケースを解き、教員は専用ページで回答を確認できます。"),
+ n:T("Played by pharmacy students in class","ใช้เล่นในชั้นเรียนกับนักศึกษาเภสัชศาสตร์","已用於藥學系課堂","薬学生の授業で使用")},
+{id:"ff",cv:"ff-cover",cat:"game",y:"2026",link:"https://nattasitrx.github.io/pharma_detective/four-floors/",lk:"play",
+ t:T("Four Floors of Uncle Lee","สี่ชั้นของลุงหลี่","李伯伯的四層樓","李伯伯の四階（Four Floors）"),
+ d:T("A short story game in the Pharma Detective series. You live three days as Uncle Lee, 88, who shares a fourth-floor flat with his old dog and has no lift. It asks pharmacy students to see the person before the medicines.","เกมเล่าเรื่องสั้นในชุด Pharma Detective ใช้ชีวิตสามวันเป็นลุงหลี่ วัย 88 ที่อยู่กับหมาแก่บนชั้นสี่ ไม่มีลิฟต์ ชวนนักศึกษาเภสัชฯ มองเห็นคนก่อนมองยา","《藥師偵探》系列的短篇故事遊戲。用三天體驗88歲李伯伯的生活：一隻老狗、四層樓、沒有電梯，讓藥學生先看見人，再看藥。","『Pharma Detective』シリーズの短編ストーリーゲーム。老犬と暮らし、エレベーターのない4階に住む88歳の李さんの3日間を体験し、薬より先に人を見ることを促します。"),
+ n:T("Thai and Chinese · about 8 minutes a day","ภาษาไทยและจีน · วันละราว 8 นาที","泰文、中文・每天約8分鐘","タイ語・中国語・1日約8分")},
+{id:"hoc",cat:"game",y:"2026",
+ t:T("Heart of Care: Pharmacist Stories","Heart of Care: Pharmacist Stories","Heart of Care：藥師的故事","Heart of Care：薬剤師の物語"),
+ d:T("A visual novel where you play a new pharmacist handling a patient with Alzheimer's disease and dysphagia: 7 scenes, 33 key decisions and 4 endings, with a drug-reasoning quiz after the case and an instructor dashboard.","เกม visual novel รับบทเภสัชกรน้องใหม่ ดูแลเคสผู้ป่วยอัลไซเมอร์และกลืนลำบาก มี 7 ฉาก 33 การตัดสินใจหลัก และ 4 ตอนจบ พร้อมคำถามเหตุผลทางยาหลังเคสและหน้าสรุปผลสำหรับอาจารย์","視覺小說遊戲：扮演新進藥師照護阿茲海默症合併吞嚥困難的病人，共7個場景、33個關鍵抉擇與4種結局，案例後有用藥推理測驗與教師儀表板。","新人薬剤師としてアルツハイマー病と嚥下障害の患者を担当するビジュアルノベル。7場面・33の重要な選択・4つのエンディング、症例後の薬学的推論クイズと教員用ダッシュボード付き。"),
+ n:T("Adapted from a CC BY-NC-SA teaching case by Huu Hiep Tran (Prof. Chung-Yu Chen's team, KMU) · Thai, Chinese, English","ดัดแปลงจากเคสสอน CC BY-NC-SA ของ Huu Hiep Tran (ทีมวิจัย Prof. Chung-Yu Chen, KMU) · ไทย จีน อังกฤษ","改編自 Huu Hiep Tran（高醫陳崇鈺教授團隊）之 CC BY-NC-SA 教學案例・泰文、中文、英文","Huu Hiep Tran（高雄医学大学 陳崇鈺教授チーム）のCC BY-NC-SA教材を翻案・タイ語／中国語／英語")},
+{id:"rk",cat:"app",y:"2025",link:"https://he02.tci-thaijo.org/index.php/TJHP/article/view/272224",lk:"read",
+ t:T("Rak-Kan: medical cannabis AI chatbot","รักษ์กัญ แชทบอท AI ตอบคำถามกัญชาทางการแพทย์","Rak-Kan 醫療大麻 AI 聊天機器人","Rak-Kan 医療大麻AIチャットボット"),
+ d:T("A LINE chatbot that answers questions about medical cannabis, built on a knowledge base from undergraduate pharmacy research. Developed, evaluated and published in the Thai Journal of Hospital Pharmacy.","แชทบอทบน LINE ตอบคำถามเรื่องกัญชาทางการแพทย์ ใช้ฐานความรู้จากงานวิจัยระดับปริญญาตรีของคณะเภสัชศาสตร์ พัฒนา ประเมินผล และตีพิมพ์ในวารสารเภสัชกรรมโรงพยาบาล","在LINE上回答醫療大麻相關問題的聊天機器人，知識庫來自藥學系大學部研究。已完成開發與評估，並發表於泰國《醫院藥學期刊》。","医療大麻に関する質問に答えるLINEチャットボット。薬学部の卒業研究をもとにした知識ベースを使用し、開発・評価を経てタイの病院薬学誌に掲載されました。"),
+ n:T("Thai J Hosp Pharm 2025;35(2):147–59","วารสารเภสัชกรรมโรงพยาบาล 2568;35(2):147–59","Thai J Hosp Pharm 2025;35(2):147–59","Thai J Hosp Pharm 2025;35(2):147–59")},
+{id:"onc",cat:"app",y:"2026",link:"https://oncology-assistant-v2.fly.dev",lk:"open",
+ t:T("Lung Cancer Knowledge Assistant","ผู้ช่วยความรู้มะเร็งปอด","肺癌知識助理","肺がん知識アシスタント"),
+ d:T("An AI assistant that answers lung cancer questions in Thai, Traditional Chinese and English, for patients and families and for health professionals. Answers draw on a guideline library and live PubMed and Europe PMC searches, with numbered citations and evidence labels, an emergency safety check, and a second AI that reviews every answer.","ผู้ช่วย AI ตอบคำถามเรื่องมะเร็งปอดเป็นภาษาไทย จีนตัวเต็ม และอังกฤษ มีโหมดผู้ป่วย/ญาติ และโหมดบุคลากรทางการแพทย์ คำตอบอ้างอิงจากคลังแนวทางเวชปฏิบัติ และค้นงานวิจัยจาก PubMed และ Europe PMC สด พร้อมเลขอ้างอิง ระดับหลักฐาน การตรวจอาการฉุกเฉิน และ AI อีกตัวตรวจทานทุกคำตอบ","以泰文、繁體中文與英文回答肺癌問題的 AI 助理，分為病人／家屬與醫療人員模式。答案引用臨床指引資料庫，並即時搜尋 PubMed 與 Europe PMC，附編號引用與證據等級、緊急狀況提醒，且每則答案都經另一個 AI 審查。","タイ語・繁体字中国語・英語で肺がんの質問に答えるAIアシスタント。患者・家族向けと医療者向けのモードがあり、診療ガイドラインのライブラリとPubMed・Europe PMCのリアルタイム検索に基づき、番号付き出典、エビデンスレベル、緊急時の注意、別のAIによる回答チェックを備えます。"),
+ n:T("Research prototype, not clinically validated · asking questions needs an access code","ต้นแบบงานวิจัย ยังไม่ได้รับการรับรองทางคลินิก · ต้องมีรหัสเข้าใช้จึงถามได้","研究原型，未經臨床驗證・提問需要存取碼","研究用プロトタイプ（臨床検証前）・質問にはアクセスコードが必要")},
+{id:"ind",cat:"app",y:"2022–2023",link:"https://bit.ly/integratedPharmacy",lk:"open",
+ t:T("Pharmaceutical care indicator web app","เว็บแอปเก็บข้อมูลตัวชี้วัดการบริบาลเภสัชกรรม","藥事照護指標網頁應用","薬学的ケア指標Webアプリ"),
+ d:T("A Google Apps Script web app for a national project that brought outpatient and inpatient pharmaceutical care together. Hospitals record indicators such as warfarin, HIV, TB, medication errors and adverse drug reactions in one place. 140 hospitals in all 12 health regions used it.","เว็บแอปด้วย Google Apps Script สำหรับโครงการหลอมรวมงานบริการและบริบาลเภสัชกรรมผู้ป่วยนอกและผู้ป่วยในระดับประเทศ ให้โรงพยาบาลบันทึกตัวชี้วัด เช่น วาร์ฟาริน HIV วัณโรค ความคลาดเคลื่อนทางยา และอาการไม่พึงประสงค์จากยา ไว้ในที่เดียว มีโรงพยาบาลใช้งาน 140 แห่ง ครบทั้ง 12 เขตสุขภาพ","為全國門診與住院藥事照護整合計畫開發的 Google Apps Script 網頁應用。各醫院在同一處記錄華法林、HIV、結核、用藥錯誤與藥物不良反應等指標，全國12個衛生區共140家醫院使用。","外来・入院の薬学的ケアを統合する全国プロジェクトのためのGoogle Apps Script製Webアプリ。ワルファリン、HIV、結核、投薬過誤、副作用などの指標を一か所で記録でき、全12保健区の140病院が利用しました。"),
+ n:T("Oral presentation, pharmacy information systems meeting, Bangkok 2023","นำเสนอแบบบรรยาย งานประชุมพัฒนาสารสนเทศด้านบริหารเวชภัณฑ์และบริการเภสัชกรรม 2566","口頭發表・藥品管理與藥事服務資訊研討會（曼谷，2023）","口頭発表・医薬品管理と薬剤サービスの情報化会議（バンコク、2023）")},
+{id:"dis",cat:"app",y:"",link:"https://bit.ly/rxbanmi",lk:"open",
+ t:T("Ban Mi pharmacy information system","ระบบสารสนเทศกลุ่มงานเภสัชกรรม โรงพยาบาลบ้านหมี่","Ban Mi 醫院藥劑部資訊系統","バーンミー病院 薬剤部情報システム"),
+ d:T("The pharmacy department's web portal: outpatient and inpatient pharmaceutical care records, committee presentations, adverse drug reaction monitoring and clinical tools, all in one place.","เว็บรวมระบบงานของกลุ่มงานเภสัชกรรม รวมข้อมูลงานบริบาลเภสัชกรรมผู้ป่วยนอกและผู้ป่วยใน การนำเสนอ PTC รายงาน ADR และเครื่องมือช่วยงานเภสัชกรรมคลินิกไว้ในที่เดียว","藥劑部的網頁入口，整合門診與住院藥事照護紀錄、藥事委員會報告、藥物不良反應監測及臨床工具。","薬剤部のWebポータル。外来・入院の薬学的ケア記録、薬事委員会の資料、副作用モニタリング、臨床ツールを一か所にまとめています。"),
+ n:T("Google Apps Script · used inside the hospital","Google Apps Script · ใช้ภายในโรงพยาบาล","Google Apps Script・院內使用","Google Apps Script・院内で利用")},
+{id:"mob",cat:"app",y:"2022",link:"https://banmi-app-new-h52u.glide.page",lk:"open",
+ t:T("Banmi App: mobile app for medical staff","Banmi App แอปพลิเคชันมือถือสำหรับบุคลากรทางการแพทย์","Banmi App：醫療人員手機應用","Banmi App：医療スタッフ向けモバイルアプリ"),
+ d:T("A phone app that gathers the hospital's medicine information for doctors, nurses and pharmacists, with a drug interaction checker, medical cannabis information and dose calculators.","แอปบนมือถือที่รวมข้อมูลด้านยาของโรงพยาบาลสำหรับแพทย์ พยาบาล และเภสัชกร มีระบบตรวจสอบอันตรกิริยาระหว่างยา ข้อมูลกัญชาทางการแพทย์ และเครื่องคำนวณขนาดยา","整合醫院用藥資訊的手機應用程式，供醫師、護理師與藥師使用，內含藥物交互作用查詢、醫療大麻資訊與劑量計算機。","病院の医薬品情報を医師・看護師・薬剤師向けにまとめたスマートフォンアプリ。薬物相互作用チェック、医療大麻の情報、用量計算機を搭載。"),
+ n:T("Third prize · poster, Health Region 4 pharmacy conference 2022","รางวัลที่ 3 · โปสเตอร์ งานประชุมวิชาการพัฒนาระบบงานเภสัชกรรม เขตสุขภาพที่ 4 ปี 2565","第三名・海報發表，泰國第4衛生區藥事研討會（2022）","第3位・ポスター発表、タイ第4保健区薬剤学術会議（2022）")},
+{id:"rxbo",cat:"app",y:"2022",
+ t:T("Rx Ban Mi Official: LINE chatbot for hospital staff","Rx Ban Mi Official แชทบอท LINE สำหรับบุคลากรทางการแพทย์","Rx Ban Mi Official：醫護人員LINE聊天機器人","Rx Ban Mi Official：病院スタッフ向けLINEチャットボット"),
+ d:T("A LINE Official Account with a chatbot engine that answers the medicine questions staff ask again and again: the hospital formulary, high-alert drugs, TB dosing, warfarin adjustment, antibiogram and how to report medication errors. Staff rated it about 4.7 out of 5.","LINE Official Account ร่วมกับ chatbot engine ตอบคำถามด้านระบบยาที่ถูกถามซ้ำๆ เช่น บัญชียาโรงพยาบาล ยาความเสี่ยงสูง ขนาดยาวัณโรค การปรับยาวาร์ฟาริน antibiogram และการรายงานความคลาดเคลื่อนทางยา ผู้ใช้ให้คะแนนความพึงพอใจราว 4.7 จาก 5","結合聊天機器人引擎的 LINE 官方帳號，回答醫護人員反覆詢問的用藥問題，如院內處方集、高警訊藥品、結核劑量、華法林調整、抗生素敏感性統計與用藥錯誤通報。使用者滿意度約 4.7/5。","チャットボットエンジンを組み合わせたLINE公式アカウント。院内採用薬、ハイアラート薬、結核の用量、ワルファリン調整、アンチバイオグラム、投薬過誤の報告方法など、繰り返し聞かれる質問に答えます。満足度は5点中約4.7。"),
+ n:T("Built with a 6th-year pharmacy student from Naresuan University as her project, which I advised","พัฒนาร่วมกับนิสิตเภสัชศาสตร์ชั้นปีที่ 6 มหาวิทยาลัยนเรศวร เป็นโครงการที่ผมเป็นที่ปรึกษา","與那黎宣大學藥學系六年級學生合作開發，由我擔任指導","ナレースワン大学薬学部6年生のプロジェクトとして共同開発（指導担当）")},
+{id:"ill",cat:"design",y:"2017–2024",
+ t:T("Infographics, illustration and book design","อินโฟกราฟิก ภาพประกอบ และงานออกแบบหนังสือ","資訊圖表、插畫與書籍設計","インフォグラフィック・イラスト・書籍デザイン"),
+ d:T("Illustrations for the book Pharmacological Treatment in Chronic Heart Failure (2022), covers for national teacher's guides on rational drug use and patient safety (2017), and the commemorative scarf for the 60th anniversary of the Faculty of Pharmacy, Chiang Mai University (2024).","ภาพประกอบหนังสือการใช้ยาในการรักษาภาวะหัวใจล้มเหลวเรื้อรัง (2565) ปกคู่มือผู้สอนเรื่องการใช้ยาอย่างสมเหตุผลและความปลอดภัยของผู้ป่วย (2560) และผ้าพันคอที่ระลึกครบรอบ 60 ปี คณะเภสัชศาสตร์ มหาวิทยาลัยเชียงใหม่ (2567)","為《慢性心衰竭的藥物治療》一書繪製插圖（2022）、設計合理用藥與病人安全教師手冊封面（2017），以及清邁大學藥學院60週年紀念圍巾（2024）。","書籍『慢性心不全の薬物治療』の挿絵（2022）、合理的薬物使用と患者安全に関する教員用手引きの表紙（2017）、チェンマイ大学薬学部60周年記念スカーフ（2024）を制作。"),
+ n:T("Book ISBN 9786165884730","หนังสือ ISBN 9786165884730","書籍 ISBN 9786165884730","書籍 ISBN 9786165884730")},
+{id:"book",cat:"design",y:"2015",
+ t:T("Storybook for children with asthma","หนังสือนิทานสำหรับเด็กโรคหืด","氣喘兒童繪本","ぜんそくの子ども向け絵本"),
+ d:T("Wrote and illustrated a storybook that teaches children aged 3–7 about asthma, and evaluated its effectiveness as my undergraduate thesis.","แต่งและวาดภาพประกอบหนังสือนิทานสอนเด็กอายุ 3–7 ปีเรื่องโรคหืด และประเมินประสิทธิผลเป็นโครงการวิจัยระดับปริญญาตรี","為3至7歲兒童創作並繪製介紹氣喘的繪本，並以成效評估作為大學部畢業論文。","3〜7歳の子どもがぜんそくについて学べる絵本を文・絵ともに制作し、その効果評価を卒業研究として行いました。"),
+ n:T("Undergraduate thesis, poster presentation","ปริญญานิพนธ์ นำเสนอแบบโปสเตอร์","大學部畢業論文・海報發表","卒業研究・ポスター発表")}
+];
+const IMGS={
+rx:[["rx-1",T("Title screen","หน้าเริ่มเกม","遊戲標題畫面","タイトル画面")],["rx-2",T("Level map, chapter 1","แผนที่ด่าน บทที่ 1","關卡地圖・第1章","ステージマップ・第1章")],["rx-3",T("In a level: prepare medicines and hand them to customers","ระหว่างเล่น: เตรียมยาแล้วยื่นให้ลูกค้า","遊戲中：備藥並交給顧客","プレイ中：薬を準備してお客さんに渡す")]],
+pd:[["pd-1",T("Choose a case","หน้าเลือกเคส","選擇案例","ケースを選ぶ")],["pd-2",T("Case start: students enter their name and ID and pick a character","หน้าเริ่มเคส: นักศึกษากรอกชื่อ รหัส และเลือกตัวละคร","案例開始：學生輸入姓名、學號並選擇角色","ケース開始：学生が氏名と学籍番号を入力しキャラクターを選ぶ")],["pd-3",T("A story scene during the investigation","ฉากเนื้อเรื่องระหว่างสืบคดี","調查中的劇情場景","調査中のストーリー場面")],["pd-4",T("“เจ็ดวันของลุงหลี่”, a story-based case","“เจ็ดวันของลุงหลี่” เคสแบบเล่าเรื่อง","「เจ็ดวันของลุงหลี่」劇情式案例","「เจ็ดวันของลุงหลี่」ストーリー型ケース")]],
+rk:[["rk-1",T("How the chatbot answers on LINE","ลำดับการตอบคำถามของแชทบอทบน LINE","聊天機器人在LINE上的回答流程","LINEでのチャットボットの応答の流れ")]],
+ind:[["ind-2",T("Version 2 of the web app, built with Google Apps Script","เว็บแอปเวอร์ชัน 2 ที่สร้างด้วย Google Apps Script","以 Google Apps Script 開發的第二版","Google Apps Scriptで作った第2版")],["ind-3",T("Entering an indicator sends the data straight to a shared sheet","กรอกตัวชี้วัดแล้วข้อมูลเข้าไปที่ชีตกลางทันที","填寫指標後資料直接進入共用試算表","入力した指標はそのまま共有シートへ")],["ind-4",T("140 hospitals across all 12 health regions used it","โรงพยาบาลที่ใช้งาน 140 แห่ง ครบ 12 เขตสุขภาพ","全國12個衛生區共140家醫院使用","全12保健区の140病院が利用")],["ind-5",T("Hospitals reporting each outpatient indicator","จำนวนโรงพยาบาลที่ส่งข้อมูลตัวชี้วัดผู้ป่วยนอกแต่ละตัว","各門診指標的通報醫院數","外来の各指標を報告した病院数")]],
+dis:[["ind-1",T("Home page of the pharmacy information system","หน้าแรกของระบบสารสนเทศกลุ่มงานเภสัชกรรม","藥劑部資訊系統首頁","薬剤部情報システムのトップページ")]],
+mob:[["mob-2",T("App screens: home, calculators, cannabis and drug interactions","หน้าจอแอป: หน้าแรก เครื่องคำนวณ กัญชา และอันตรกิริยาระหว่างยา","應用畫面：首頁、計算機、大麻資訊、藥物交互作用","アプリ画面：ホーム、計算機、大麻、相互作用")],["mob-prize",T("Receiving the third prize, Health Region 4 pharmacy conference 2022","รับรางวัลที่ 3 งานประชุมวิชาการเขตสุขภาพที่ 4 ปี 2565","於第4衛生區藥事研討會領取第三名（2022）","第4保健区薬剤学術会議で3位を受賞（2022）")],["mob-3",T("Features and how useful staff found each one","ฟีเจอร์และผลการประเมินประโยชน์จากผู้ใช้","功能與使用者評估結果","機能とスタッフによる有用性の評価")],["mob-4",T("Project goals and study period","วัตถุประสงค์และระยะเวลาการศึกษา","計畫目標與研究期間","目的と調査期間")]],
+rxbo:[["rxbo-1",T("Version 3 of the chatbot menus","เมนูแชทบอทเวอร์ชัน 3","聊天機器人第三版選單","チャットボット第3版のメニュー")],["rxbo-2",T("Staff satisfaction scores (11 respondents)","ผลความพึงพอใจของผู้ใช้ (11 คน)","使用者滿意度（11人）","利用者満足度（11名）")],["rxbo-3",T("Version 1","เวอร์ชัน 1","第一版","第1版")]],
+ill:[["scarf",T("Commemorative scarf designed for the 60th anniversary of the Faculty of Pharmacy, Chiang Mai University","ผ้าพันคอที่ระลึกครบรอบ 60 ปี คณะเภสัชศาสตร์ มหาวิทยาลัยเชียงใหม่ ที่ผมออกแบบ","為清邁大學藥學院60週年設計的紀念圍巾","チェンマイ大学薬学部60周年記念スカーフのデザイン")],["design-award",T("Graphic design contest, National Health Assembly: first runner-up","รองชนะเลิศอันดับ 1 ประกวดออกแบบกราฟิก สมัชชาสุขภาพแห่งชาติ","國家健康大會圖像設計比賽 亞軍","国民保健総会 グラフィックデザインコンテスト 準優勝")],["design-info",T("Infographic poster","โปสเตอร์อินโฟกราฟิก","資訊圖表海報","インフォグラフィックポスター")]],
+book:[["book-1",T("The asthma storybook","หนังสือนิทานโรคหืด","氣喘繪本","ぜんそく絵本")]],
+team:[["team",T("The pharmacy team at Ban Mi Hospital","ทีมเภสัชกรรม โรงพยาบาลบ้านหมี่","Ban Mi 醫院藥劑部團隊","バーンミー病院 薬剤部のチーム")]],
+talks:[["talk-1",T("A guest lecture on AI and medication systems","บรรยายเรื่อง AI และระบบยา","AI與用藥系統講座","AIと薬物管理システムの講義")],["talk-2",T("With pharmacy students at Ban Mi Hospital","กับนักศึกษาเภสัชศาสตร์ที่โรงพยาบาลบ้านหมี่","與藥學系實習生在 Ban Mi 醫院","バーンミー病院で薬学生と")]],
+awards:[["hipps-1",T("HiPPS orientation and networking, 26 August 2026, Nonthaburi","ปฐมนิเทศและสร้างเครือข่าย HiPPS 26 สิงหาคม 2569 นนทบุรี","HiPPS 新進人員始業與交流活動，2026年8月26日，暖武里","HiPPS オリエンテーションと交流会（2026年8月26日、ノンタブリー）")],["hipps-2",T("Speaking at the HiPPS orientation","พูดในกิจกรรมปฐมนิเทศ HiPPS","於 HiPPS 始業活動中發言","HiPPS オリエンテーションで発言")],["hipps-3",T("HiPPS orientation: “Formula H, Pit Crew Notice”","ปฐมนิเทศ HiPPS: “Formula H, Pit Crew Notice”","HiPPS 始業活動：「Formula H, Pit Crew Notice」","HiPPS オリエンテーション「Formula H, Pit Crew Notice」")],["award-2022",T("Outstanding Young Pharmacist 2022, Association of Hospital Pharmacy (Thailand)","เภสัชกรดีเด่นรุ่นเยาว์ ประจำปี 2565 สมาคมเภสัชกรโรงพยาบาลแห่งประเทศไทย","2022 傑出青年藥師，泰國醫院藥師協會","2022年 優秀若手薬剤師（タイ病院薬剤師協会）")],["jenesys-1",T("JENESYS 2023 ASEAN–Japan Students Conference, Tokyo","JENESYS 2023 ASEAN–Japan Students Conference กรุงโตเกียว","JENESYS 2023 東協—日本學生會議（東京）","JENESYS 2023 日ASEAN学生会議（東京）")],["jenesys-2",T("ASEAN–Japan 50th Year Tokyo Tower lighting ceremony","พิธีจุดไฟโตเกียวทาวเวอร์ ครบรอบ 50 ปีอาเซียน–ญี่ปุ่น","東協—日本50週年東京鐵塔點燈儀式","日ASEAN50周年 東京タワー点灯式")]],
+hobby:[["boardgames",T("My board game room","ห้องบอร์ดเกมของผม","我的桌遊室","ボードゲーム部屋")]],
+ff:[["ff-1",T("Title screen","หน้าเริ่มเกม","遊戲標題畫面","タイトル画面")],["ff-2",T("Day 1 begins with Dam, the old dog, waiting with his leash","วันแรกเริ่มที่เจ้าดำ หมาแก่ที่คาบสายจูงมารอ","第一天：老狗小黑叼著牽繩等著","1日目：リードをくわえて待つ老犬")],["ff-3",T("Press and hold to get up: every small effort is felt","กดค้างเพื่อลุก ให้รู้สึกถึงทุกแรงที่ต้องใช้","長按才能起身，感受每一分力氣","長押しで立ち上がる：小さな動作の重さを体感")]],
+onc:[["onc-1",T("Patient and family mode","โหมดผู้ป่วยและญาติ","病人／家屬模式","患者・家族モード")],["onc-2",T("Health professional mode in Traditional Chinese","โหมดบุคลากรทางการแพทย์ ภาษาจีน","醫療人員模式（繁體中文）","医療者モード（繁体字中国語）")],["onc-3",T("Thai home page with example questions","หน้าแรกภาษาไทยพร้อมตัวอย่างคำถาม","泰文首頁與問題範例","タイ語のトップページと質問例")]],
+hoc:[["hoc-1",T("First episode with the mentor pharmacist","ตอนแรกกับพี่เลี้ยงเภสัชกร","第一集：與指導藥師見面","第1話：指導薬剤師との出会い")]]
+};
+const PATH=[
+{k:"sup",c:T("Suphan Buri","สุพรรณบุรี","素攀武里","スパンブリー"),y:"",d:T("Where I grew up","บ้านเกิด","成長的地方","育った町")},
+{k:"cnx",c:T("Chiang Mai","เชียงใหม่","清邁","チェンマイ"),y:"2016",d:T("B.Pharm, Chiang Mai University","เภสัชศาสตรบัณฑิต มหาวิทยาลัยเชียงใหม่","清邁大學 藥學學士","チェンマイ大学 薬学士")},
+{k:"lop",c:T("Lopburi","ลพบุรี","華富里","ロッブリー"),y:"2017",d:T("Pharmacist at Ban Mi Hospital","เภสัชกร โรงพยาบาลบ้านหมี่","Ban Mi 醫院藥師","バーンミー病院 薬剤師")},
+{k:"npt",c:T("Nakhon Pathom","นครปฐม","佛統","ナコーンパトム"),y:"2020–2025",d:T("M.Pharm in Health Informatics, Silpakorn University, while working full time","ป.โท สารสนเทศศาสตร์ทางสุขภาพ มหาวิทยาลัยศิลปากร เรียนไปพร้อมกับทำงาน","在泰國藝術大學攻讀健康資訊學碩士，同時全職工作","働きながらシラパコーン大学で医療情報学の修士課程")},
+{k:"khh",c:T("Kaohsiung","เกาสง","高雄","高雄"),y:T("Oct–Dec 2026","ต.ค.–ธ.ค. 2569","2026年10–12月","2026年10〜12月"),d:T("TEEP at Kaohsiung Medical University","ทุน TEEP มหาวิทยาลัยการแพทย์เกาสง","高雄醫學大學 TEEP","高雄医学大学 TEEP")}
+];
+const MAPLAND="M22,760L14,751L11,733L33,735L86,742L103,760L22,760ZM262,500L254,457L276,427L320,421L353,426L381,440L397,415L427,428L435,452L431,494L373,521L388,543L352,545L322,559L293,554L279,536ZM427,428L397,415L381,440L353,426L364,410L365,380L338,348L335,313L309,283L283,281L276,294L256,295L246,288L209,310L209,277L217,239L194,237L192,215L177,204L184,190L214,166L217,175L235,176L230,134L248,128L268,158L283,191L326,191L339,223L317,233L307,246L348,268L377,311L399,342L425,367L433,393ZM0,5L3,0L125,0L125,0L95,30L90,75L127,68L135,103L157,110L147,141L172,155L187,162L212,151L214,166L184,190L177,204L177,204L157,212L137,228L113,230L97,269L83,276L99,308L121,334L135,358L123,389L111,395L119,413L142,442L146,461L145,478L159,510L140,543L123,579L120,553L130,526L119,505L122,467L108,448L96,406L90,361L75,331L53,349L13,374L0,372L0,5ZM322,559L352,545L388,543L373,521L431,494L435,452L427,428L433,393L425,367L399,342L377,311L348,268L307,246L317,233L339,223L326,191L283,191L268,158L248,128L266,119L293,119L327,115L356,95L373,109L404,116L399,137L415,152L450,162L404,194L375,228L368,254L394,292L426,339L458,361L479,390L494,456L490,518L461,541L422,564L393,593L351,625L338,603L348,579ZM3,0L0,5L0,0ZM499,285L471,274L470,242L487,226L525,216L544,216L552,230L537,247L529,268ZM850,0L847,5L815,50L768,85L720,116L681,121L660,137L648,125L629,144L581,162L544,168L532,207L513,209L504,182L513,168L466,156L450,162L415,152L399,137L404,116L373,109L356,95L327,115L293,119L266,119L248,128L230,134L235,176L217,175L214,166L212,151L187,162L172,155L147,141L157,110L135,103L127,68L90,75L95,30L125,0L850,0ZM890,481L873,454L902,456L914,468L905,499ZM1000,553L999,567L986,578L976,600L965,610L944,586L951,577L951,577L959,567L963,545L982,543L977,567L1000,536L1000,553ZM1000,692L997,685L1000,680L1000,692ZM1000,662L986,652L975,666L959,665L933,684L928,674L941,645L963,635L982,622L994,638L1000,635L1000,662ZM810,600L764,633L781,609L806,587L827,563L845,528L851,557L828,576ZM1000,486L975,470L962,451L954,464L932,443L900,448L883,440L885,426L896,417L885,409L881,421L864,401L859,385L858,351L871,363L875,307L886,274L907,274L928,284L939,275L942,284L942,284L936,299L948,325L939,355L919,367L913,395L921,424L939,428L955,423L998,443L994,462L1000,467L1000,486ZM932,527L926,510L947,521L969,521L968,535L952,550L931,561L929,545ZM192,760L192,758L180,739L183,714L176,699L176,699L182,693L210,708L213,726L235,722L247,708L255,711L275,732L289,755L290,760L192,760ZM703,760L703,752L705,735L731,710L749,683L763,683L780,701L782,716L805,726L833,736L831,749L808,751L811,760L703,760ZM669,760L676,753L705,735L705,735L703,752L703,760L669,760Z",MAPHI="M263,517L262,521L260,520L261,518L261,517ZM256,506L257,507L255,507L254,507L252,507L251,502L251,501L253,501L255,504L256,505ZM118,649L118,652L116,652L115,654L114,654L113,649L114,641L115,640L116,642L119,643L118,647ZM177,208L177,210L178,210L179,209L180,207L182,205L184,205L186,207L188,210L190,213L191,213L191,214L192,216L191,219L189,223L187,228L187,232L191,236L194,238L199,237L201,236L202,234L204,234L206,234L213,235L215,236L215,238L214,244L215,248L217,253L217,257L215,263L213,270L211,273L209,275L209,276L209,277L211,279L212,282L212,284L212,287L211,291L207,299L204,307L206,309L209,310L211,311L213,310L218,306L222,302L226,299L227,299L231,296L233,294L234,291L235,290L237,290L240,289L243,286L245,284L247,285L250,287L254,290L258,293L261,293L262,295L262,297L263,298L264,299L265,298L265,297L266,296L270,294L273,293L276,293L278,291L279,287L281,284L283,283L285,282L286,281L285,280L285,279L286,277L289,277L293,277L298,278L303,281L307,281L309,281L312,284L317,293L322,299L325,303L329,306L333,309L336,312L339,317L337,325L336,332L337,341L339,347L343,352L346,356L347,358L350,361L356,363L359,365L358,366L358,368L359,370L361,372L364,373L367,375L367,376L367,379L366,382L365,385L363,387L362,388L362,391L362,395L363,398L364,402L363,405L362,412L362,414L361,417L360,419L357,421L353,422L351,423L351,423L349,425L348,427L346,427L345,426L344,425L344,422L341,421L337,420L330,422L325,422L318,421L312,423L310,423L307,423L304,423L302,422L297,420L295,421L291,422L287,423L283,424L277,426L273,431L272,433L270,436L267,441L263,445L261,448L261,449L261,450L257,451L253,451L253,452L253,461L254,464L256,468L258,470L259,477L259,483L263,486L266,489L268,491L267,493L266,497L267,503L273,516L274,516L273,517L272,514L269,510L268,506L264,501L262,499L262,501L260,502L257,500L254,497L251,492L250,493L250,494L246,491L243,487L240,486L238,485L236,484L232,482L223,484L210,482L206,484L204,483L203,481L204,477L204,470L205,464L205,460L205,458L206,456L204,455L195,452L194,451L191,453L181,454L177,455L173,458L173,462L175,465L176,469L172,479L172,482L173,494L173,500L171,504L167,508L166,515L163,518L160,525L158,534L156,538L155,545L148,556L147,563L144,565L145,567L145,570L144,579L144,586L145,589L148,597L148,599L147,602L150,603L152,604L163,600L167,601L169,604L170,607L172,623L173,626L175,628L177,631L178,631L178,630L178,628L181,631L183,637L188,665L190,669L192,673L188,671L187,665L186,662L185,662L183,662L183,660L184,658L184,656L182,654L178,655L178,660L180,663L186,671L188,674L190,675L193,675L197,678L200,681L208,686L213,685L218,684L221,684L224,685L228,689L235,699L245,707L244,709L244,712L240,716L239,718L237,721L234,723L232,723L231,723L230,722L228,720L227,719L226,719L221,721L216,723L215,725L214,727L212,728L211,728L210,727L208,725L207,723L207,721L210,717L210,714L210,710L209,707L208,707L207,706L203,707L201,704L200,701L199,699L198,699L195,700L192,699L185,696L182,692L180,692L179,692L178,693L178,699L177,700L168,689L162,685L163,677L161,676L159,675L158,673L159,668L157,669L153,669L151,668L149,661L147,659L145,656L141,656L140,654L140,650L138,647L134,645L131,644L128,637L126,635L124,634L121,635L120,637L118,640L116,639L114,638L112,631L112,627L112,619L115,612L117,601L119,594L121,592L123,582L128,570L129,567L130,564L130,561L131,557L130,554L130,553L131,551L135,549L139,544L145,538L151,528L154,522L155,520L156,519L158,517L159,515L160,514L156,503L154,499L153,495L153,492L152,489L152,487L151,485L149,483L146,480L144,475L144,472L143,470L142,467L143,465L144,463L144,453L144,450L143,445L141,442L139,437L136,434L129,427L124,423L121,419L118,414L115,411L113,407L111,401L110,395L111,393L112,391L114,390L115,390L120,387L123,387L123,387L123,385L123,380L123,372L124,366L124,362L132,358L134,356L135,353L135,352L134,350L133,349L128,353L127,352L124,346L123,344L122,341L120,338L120,332L119,329L113,323L110,320L106,315L102,309L97,304L95,300L94,299L94,298L95,294L94,291L92,286L91,283L91,282L90,281L88,281L85,279L83,274L83,273L83,273L86,274L87,274L89,273L93,272L95,271L95,271L96,270L94,258L94,256L97,251L97,246L98,239L101,234L104,232L105,228L106,228L108,228L112,231L114,231L117,231L120,230L121,230L130,228L132,227L134,228L136,228L137,226L138,224L139,218L140,217L141,216L143,215L145,215L148,216L150,216L152,216L154,215L155,214L156,212L155,210L154,206L154,206L157,207L160,208L163,207L165,207L167,205L169,204L171,204L173,205ZM175,587L175,587L174,586L173,585L172,584L174,584L175,585ZM175,591L175,593L175,595L172,596L171,595L171,592L171,591L174,591ZM161,697L161,698L159,695L161,691L163,696ZM124,648L124,649L122,642L125,644ZM115,609L113,610L113,608L113,607L114,606L115,608ZM141,660L142,664L141,664L140,662L140,659L140,659ZM896,122L894,127L892,131L892,136L892,140L891,144L890,148L887,147L885,144L885,140L882,134L882,132L878,129L875,127L872,125L873,125L871,122L870,119L867,109L866,107L864,105L864,103L864,100L866,97L866,93L866,88L866,84L867,82L883,53L888,46L890,43L893,40L895,36L897,32L899,30L909,27L911,23L914,22L916,22L918,24L920,26L921,27L925,29L927,31L928,34L925,37L924,40L924,43L924,47L924,51L921,60L918,66L917,69L916,76L914,83L912,92L910,102L908,106L906,110L902,117ZM807,51L808,53L808,55L803,54L803,53L804,53Z",MAPIN="M862,730L864,729L865,727L865,723L865,720L863,717L864,714L866,710L866,709L864,710L863,711L861,712L859,713L851,713L847,712L840,710L834,709L831,708L821,707L816,705L811,701L808,700L808,699L808,697L809,696L809,694L809,691L807,694L807,697L807,703L806,705L803,706L785,710L778,709L774,710L772,711L765,707L763,706L762,708L760,710L758,711L745,716L739,717L736,719L733,720L731,721L729,722L728,725L727,727L724,727L726,728L726,730L607,730L607,730L607,729L608,721L607,719L602,696L602,684L603,680L603,676L602,675L601,674L596,669L595,667L593,660L593,657L594,656L594,654L593,653L593,652L592,652L590,651L589,651L589,650L588,648L587,647L583,643L581,642L580,639L578,636L574,630L573,628L573,624L571,622L570,621L570,420L970,420L970,730Z";
+const MPT={"sup": [177, 418.7], "cnx": [136.7, 263.1], "lop": [191.1, 398.1], "npt": [174.3, 441.8], "khh": [871.9, 122.1]};
+const PIN={cnx:[136.7,263.1,32,8,"start"],khh:[871.9,122.1,-32,8,"end"],sup:[741,565,32,8,"start"],lop:[799,479,32,8,"start"],npt:[729,661,0,50,"middle"]};
+const MAPT={th:T("Thailand","ประเทศไทย","泰國","タイ"),tw:T("Taiwan","ไต้หวัน","台灣","台湾"),bkk:T("Bangkok","กรุงเทพฯ","曼谷","バンコク"),zoom:T("Central Thailand","ภาคกลาง","泰國中部","タイ中部"),alt:T("Map of the places on my path, from Thailand to Kaohsiung, Taiwan","แผนที่เมืองต่างๆ ในเส้นทางของผม จากประเทศไทยถึงเกาสง ไต้หวัน","我走過的城市地圖：從泰國到台灣高雄","タイから台湾・高雄まで、これまでの道のりの地図")};
+function pathMap(){
+  const P=MPT,ti=k=>PATH.findIndex(p=>p.k===k);
+  let s=`<svg viewBox="0 0 1000 760" role="img" aria-label="${esc(L(MAPT.alt))}"><path class="land" d="${MAPLAND}"/><path class="hi" d="${MAPHI}"/>`;
+  s+=`<text class="cty" x="262" y="350" text-anchor="middle">${esc(L(MAPT.th))}</text><text class="cty" x="878" y="30" text-anchor="middle">${esc(L(MAPT.tw))}</text>`;
+  s+=`<path class="trip" d="M${P.sup} Q100,340 ${P.cnx} Q190,320 ${P.lop} L${P.npt} Q520,90 ${P.khh}"/>`;
+  s+=`<rect class="zbox" x="136" y="384" width="96" height="74" rx="6"/><path class="lead" d="M232,384L570,420M232,458L570,730"/>`;
+  ["sup","lop","npt"].forEach(k=>s+=`<circle class="dot" data-pi="${ti(k)}" cx="${P[k][0]}" cy="${P[k][1]}" r="5"/>`);
+  s+=`<rect class="inbg" x="570" y="420" width="400" height="310" rx="14"/><clipPath id="inclip"><rect x="570" y="420" width="400" height="310" rx="14"/></clipPath><path class="hi" clip-path="url(#inclip)" d="${MAPIN}"/><rect class="zbox" x="570" y="420" width="400" height="310" rx="14"/>`;
+  s+=`<text class="ref" x="586" y="450">${esc(L(MAPT.zoom))}</text>`;
+  s+=`<path class="trip" d="M799,479L729,661"/>`;
+  s+=`<rect x="789" y="665" width="12" height="12" transform="rotate(45 795 671)" fill="var(--mut)"/><text class="ref" x="811" y="677">${esc(L(MAPT.bkk))}</text>`;
+  PATH.forEach((p,i)=>{const [x,y,dx,dy,a]=PIN[p.k];s+=`<g class="pin" data-pi="${i}"><circle cx="${x}" cy="${y}" r="17"/><text x="${x}" y="${y}">${i+1}</text></g><text x="${x+dx}" y="${y+dy}" text-anchor="${a}">${esc(L(p.c))}</text>`});
+  return s+`</svg>`;
+}
+function pathHL(i){document.querySelectorAll("[data-pi]").forEach(e=>e.classList.toggle("on",+e.dataset.pi===i));document.querySelectorAll("#route li").forEach((e,j)=>e.classList.toggle("on",j===i))}
+const TODAY=(()=>{try{const q=new URLSearchParams(location.search).get("today");if(q&&!isNaN(new Date(q)))return new Date(q)}catch(e){}return new Date()})();
+const KMU_END=new Date(2027,0,1),AT_KMU=TODAY<KMU_END;
+const MO=n=>T(n+(n>1?" months":" month"),n+" เดือน",n+" 個月",n+"か月"),YR=n=>T(n+(n>1?" years":" year"),n+" ปี",n+" 年",n+"年");
+const OPS=T("OPS, Ministry of Public Health","สป. กระทรวงสาธารณสุข","衛生部常務次長辦公室","保健省次官事務局");
+const BMIT=T("Information Technology Group, Ban Mi Hospital","กลุ่มงานเทคโนโลยีสารสนเทศ โรงพยาบาลบ้านหมี่","Ban Mi 醫院 資訊科技組","バーンミー病院 情報技術部門");
+const DHO=T("Digital Health Office","สำนักสุขภาพดิจิทัล","數位健康辦公室","デジタルヘルス局");
+const EAF=[
+{c:"l1",n:T("Fundamental","ระดับพื้นฐาน","基礎","基礎"),tot:T("0.5 year","0.5 ปี","0.5 年","0.5年"),s:[
+ {n:1,t:T("Health information systems study and data-mining research with the School of Pharmacy, Kaohsiung Medical University","ศึกษาดูงานระบบสารสนเทศทางสุขภาพ และทำวิจัยพัฒนางานจาก data mining ร่วมกับคณะเภสัชศาสตร์ มหาวิทยาลัยการแพทย์เกาสง","於高雄醫學大學藥學院研習健康資訊系統，並合作進行資料探勘研究","高雄医学大学薬学部で医療情報システムを学び、データマイニング研究を共同で実施"),o:T("Taiwan","ไต้หวัน","台灣","台湾"),d:MO(4),kmu:1},
+ {n:2,t:BMIT,o:T("Thailand","ประเทศไทย","泰國","タイ"),d:MO(2)}]},
+{c:"l2",n:T("Advanced","ระดับสูง","進階","上級"),tot:T("1.5 years","1.5 ปี","1.5 年","1.5年"),s:[
+ {n:3,t:T("Information Technology Group, Phra Nang Klao Hospital","กลุ่มงานเทคโนโลยีสารสนเทศ โรงพยาบาลพระนั่งเกล้า","Phra Nang Klao 醫院 資訊科技組","プラナンクラオ病院 情報技術部門"),o:T("Nonthaburi, Thailand","นนทบุรี","泰國暖武里","タイ・ノンタブリー"),d:MO(6)},
+ {n:4,t:T("Young Leaders Program (YLP), Department of Healthcare Administration, Nagoya University Graduate School of Medicine","Young Leaders Program (YLP) ภาควิชาการบริหารบริการสุขภาพ บัณฑิตวิทยาลัยแพทยศาสตร์ มหาวิทยาลัยนาโกย่า","名古屋大學醫學研究科 醫療行政學 Young Leaders Program（YLP）","名古屋大学大学院医学系研究科 医療行政学 ヤング・リーダーズ・プログラム（YLP）"),o:T("Japan · if awarded the YLP scholarship","ญี่ปุ่น · หากได้รับทุน YLP","日本・若獲得YLP獎學金","日本・YLP奨学金を受給した場合"),d:YR(1),alt:T("Otherwise: Digital Health Office, OPS, Ministry of Public Health · 1 year","หากไม่ได้รับทุน: สำนักสุขภาพดิจิทัล สป. · 1 ปี","若未獲獎學金：衛生部常務次長辦公室 數位健康辦公室・1 年","受給しない場合：保健省次官事務局 デジタルヘルス局・1年")}]},
+{c:"l3",n:T("Benchmarked","ระดับเป็นเลิศ","卓越","卓越"),tot:T("1.6 years","1.6 ปี","1.6 年","1.6年"),s:[
+ {n:5,t:T("Information and Communication Technology Center","ศูนย์เทคโนโลยีสารสนเทศและการสื่อสาร","資訊與通訊技術中心","情報通信技術センター"),o:OPS,d:MO(6)},
+ {n:6,t:T("Ministry of Digital Economy and Society","กระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม","數位經濟與社會部","デジタル経済社会省"),o:T("Thailand","ประเทศไทย","泰國","タイ"),d:MO(6)},
+ {n:7,t:DHO,o:OPS,d:MO(1)},
+ {n:8,t:BMIT,o:T("Thailand","ประเทศไทย","泰國","タイ"),d:MO(6)}],end:T("End of rotation","สิ้นสุดการหมุนเวียนงาน","輪調結束","ローテーション終了")}
+];
+const PLANT={target:T("Target","ตำแหน่งเป้าหมาย","目標職位","目標職位"),tpos:T("Pharmacist, Senior Professional Level","เภสัชกรชำนาญการพิเศษ","資深專業級藥師","薬剤師（上級専門職級）"),total:T("Total","รวม","共計","合計"),tdur:T("3 years 7 months","3 ปี 7 เดือน","3 年 7 個月","3年7か月"),fy:T("Fiscal years","ปีงบประมาณ","財政年度","会計年度"),now:T("now","ตอนนี้","進行中","現在"),done:T("done","เสร็จแล้ว","已完成","完了")};
+const FUN=`<svg class="fun" viewBox="-16 0 416 120" aria-hidden="true">
+<ellipse class="shadow" cx="122" cy="108" rx="96" ry="4"/>
+<line class="leg" x1="40" y1="96" x2="40" y2="110"/><line class="leg" x1="204" y1="96" x2="204" y2="110"/>
+<rect class="tbl" x="28" y="88" width="188" height="8" rx="2"/><rect x="120.5" y="73" width="3" height="15" rx="1" fill="var(--ink)" opacity=".55"/>
+<g><animateTransform attributeName="transform" type="rotate" values="-35 22 66;10 22 66;-35 22 66;-35 22 66" keyTimes="0;.08;.3;1" dur="1.6s" repeatCount="indefinite"/><rect class="hd" x="6" y="62" width="6" height="18" rx="3"/><ellipse class="pr" cx="14" cy="50" rx="11" ry="13"/></g>
+<g><animateTransform attributeName="transform" type="rotate" values="35 222 66;35 222 66;-10 222 66;35 222 66;35 222 66" keyTimes="0;.42;.5;.72;1" dur="1.6s" repeatCount="indefinite"/><rect class="hd" x="232" y="62" width="6" height="18" rx="3"/><ellipse class="pb" cx="230" cy="50" rx="11" ry="13"/></g>
+<circle class="ball" r="4.5"><animateMotion dur="1.6s" repeatCount="indefinite" path="M26,52 Q90,6 168,86 Q190,50 218,52 Q154,6 76,86 Q54,50 26,52" keyPoints="0;.5;1" keyTimes="0;.5;1" calcMode="linear"/></circle>
+<ellipse class="shadow" cx="330" cy="108" rx="62" ry="4"/>
+<g class="hop"><g class="spin die"><rect x="272" y="74" width="30" height="30" rx="6"/><circle cx="280" cy="82" r="3"/><circle cx="287" cy="89" r="3"/><circle cx="294" cy="96" r="3"/></g></g>
+<g class="hop d2"><path class="mp" d="M322 104h-16l5-14-9-4c-3-1-2-7 2-7h8a8 8 0 1 1 8 0h8c4 0 5 6 2 7l-9 4 5 14z" transform="translate(4 0)"/></g>
+<g class="hop d3"><path class="pw" d="M350 104h18l-4-6-3-12a7 7 0 1 0-4 0l-3 12z"/></g>
+<g class="hop d4"><rect class="cube" x="374" y="92" width="12" height="12" rx="2"/></g>
+</svg>`;
+function planHTML(){
+ $("pmeta").innerHTML=`<span>${esc(L(PLANT.target))}: <b>${esc(L(PLANT.tpos))}</b></span><span>${esc(L(PLANT.total))}: <b>${esc(L(PLANT.tdur))}</b></span><span>${esc(L(PLANT.fy))}: <b>${esc(yr("2027–2030"))}</b></span>`;
+ $("eaf").innerHTML=EAF.map(l=>`<section class="lvl ${l.c}"><header><b>${esc(L(l.n))}</b><em>${esc(L(l.tot))}</em></header><ol>${l.s.map(x=>{const st=x.kmu?(AT_KMU?"now":"done"):"";return `<li data-n="${x.n}" class="${st}"><strong>${esc(L(x.t))}${st?`<span class="st">${esc(L(PLANT[st]))}</span>`:""}</strong><small>${esc(L(x.o))} · ${esc(L(x.d))}</small>${x.alt?`<span class="alt2">${esc(L(x.alt))}</span>`:""}</li>`}).join("")}</ol>${l.end?`<div class="end">${esc(L(l.end))}</div>`:""}</section>`).join("");
+}
+const STR=[
+{t:T("Turning work problems into tools","เปลี่ยนปัญหาหน้างานเป็นเครื่องมือ","把工作上的問題變成工具","現場の課題をツールに変える"),d:T("Web apps, chatbots and games built for real pharmacy work, from tracking indicators to teaching.","เว็บแอป แชทบอท และเกม ที่สร้างจากงานเภสัชกรรมจริง ตั้งแต่เก็บตัวชี้วัดไปจนถึงการสอน","為真實藥事工作打造的網頁應用、聊天機器人與遊戲，從指標追蹤到教學。","指標の記録から教育まで、実際の薬剤業務のためにWebアプリ・チャットボット・ゲームを開発。")},
+{t:T("Teaching and mentoring","สอนและเป็นพี่เลี้ยง","教學與指導","教育・指導"),d:T("Preceptor for pharmacy students since 2017 and invited lecturer at Chiang Mai University.","อาจารย์ประจำแหล่งฝึกนักศึกษาเภสัชศาสตร์ตั้งแต่ปี 2560 และวิทยากรรับเชิญที่มหาวิทยาลัยเชียงใหม่","自2017年起擔任藥學系實習指導藥師，並受邀於清邁大學授課。","2017年から薬学生の実習指導薬剤師を務め、チェンマイ大学で招待講義も担当。")},
+{t:T("Working across teams","ทำงานข้ามทีม","跨團隊合作","チームを越えた協働"),d:T("Committees on rational drug use, antimicrobial resistance, and hospital and regional pharmacy IT.","ร่วมคณะกรรมการด้านการใช้ยาอย่างสมเหตุผล เชื้อดื้อยา และสารสนเทศเภสัชกรรมระดับโรงพยาบาลและเขตสุขภาพ","參與合理用藥、抗藥性管理，以及醫院與區域藥事資訊等委員會。","合理的薬物使用、薬剤耐性対策、病院・地域の薬剤ITに関する委員会に参加。")},
+{t:T("Explaining health visually","สื่อสารสุขภาพด้วยภาพ","用視覺溝通健康知識","ビジュアルで健康を伝える"),d:T("Award-winning infographics, book illustrations and a children's storybook about asthma.","อินโฟกราฟิกที่ได้รางวัล ภาพประกอบหนังสือ และหนังสือนิทานเรื่องโรคหืดสำหรับเด็ก","得獎的資訊圖表、書籍插畫，以及兒童氣喘繪本。","受賞歴のあるインフォグラフィック、書籍の挿絵、子ども向けぜんそく絵本。")}
+];
+const TOOLS=[
+{g:T("AI assistants","ผู้ช่วย AI","AI 助理","AIアシスタント"),i:["Claude","Gemini"]},
+{g:T("Automation and web apps","ระบบอัตโนมัติและเว็บแอป","自動化與網頁應用","自動化・Webアプリ"),i:["Google Apps Script","Google Sheets","HTML · CSS · JavaScript"]},
+{g:T("Chatbots","แชทบอท","聊天機器人","チャットボット"),i:["LINE Official Account"]},
+{g:T("Hosting","การเผยแพร่","部署","公開"),i:["GitHub Pages","Cloudflare Workers"]},
+{g:T("Data","ข้อมูล","數據","データ"),i:["Excel"]},
+{g:T("Design","ออกแบบ","設計","デザイン"),i:["Canva",T("Illustration","วาดภาพประกอบ","插畫","イラスト")]}
+];
+const TL=[
+{y:T("Oct–Dec 2026","ต.ค.–ธ.ค. 2569","2026年10–12月","2026年10〜12月"),hot:1,t:T("TEEP scholarship (Taiwan Experience Education Program)","ทุน TEEP (Taiwan Experience Education Program)","TEEP 獎學金（台灣經驗教育計畫）","TEEP奨学金（台湾経験教育プログラム）"),o:T("College of Pharmacy, Kaohsiung Medical University, Taiwan","คณะเภสัชศาสตร์ มหาวิทยาลัยการแพทย์เกาสง ไต้หวัน","高雄醫學大學 藥學院（台灣）","高雄医学大学 薬学部（台湾）")},
+{y:"2025",now:1,t:T("Working group, Pharmacy IT and Consumer Protection","คณะทำงานเทคโนโลยีสารสนเทศเภสัชกรรมและคุ้มครองผู้บริโภค","藥事資訊科技與消費者保護工作小組","薬剤IT・消費者保護ワーキンググループ"),o:T("Health Region 4, Thailand","เขตสุขภาพที่ 4","泰國第4衛生區","タイ第4保健区")},
+{y:"2020",now:1,t:T("Assistant secretary and committee member, AMR health service subcommittee","ผู้ช่วยเลขานุการและกรรมการ คณะอนุกรรมการพัฒนาระบบบริการสุขภาพ สาขาการจัดการเชื้อดื้อยาต้านจุลชีพ (AMR)","抗微生物藥物抗藥性（AMR）醫療服務發展小組 助理秘書暨委員","薬剤耐性（AMR）医療サービス小委員会 書記補佐・委員"),o:T("Lopburi Province","จังหวัดลพบุรี","泰國華富里府","タイ・ロッブリー県")},
+{y:"2019",now:1,t:T("Committee member, hospital information system development team","กรรมการ ทีมพัฒนาระบบสารสนเทศโรงพยาบาล","醫院資訊系統發展小組 委員","病院情報システム開発チーム 委員"),o:T("Ban Mi Hospital","โรงพยาบาลบ้านหมี่","Ban Mi 醫院","バーンミー病院")},
+{y:"2017",now:1,t:T("Pharmacist (Professional Level), outpatient pharmaceutical care","เภสัชกรชำนาญการ งานบริบาลเภสัชกรรมผู้ป่วยนอก","專業級藥師・門診藥事照護","薬剤師（専門職級）・外来薬学的ケア"),o:T("Ban Mi Hospital, Lopburi, Thailand","โรงพยาบาลบ้านหมี่ จังหวัดลพบุรี","泰國華富里府 Ban Mi 醫院","タイ・ロッブリー県 バーンミー病院"),
+ a:T("Also: RDU-AMR service plan committee; preceptor for pharmacy students","และ: กรรมการ service plan RDU-AMR · อาจารย์ประจำแหล่งฝึกนักศึกษาเภสัชศาสตร์","另任：RDU-AMR 服務計畫委員、藥學系學生實習指導藥師","兼務：RDU-AMRサービスプラン委員、薬学生の実習指導薬剤師")}
+];
+const EDU=[
+{y:"2020–2025",t:T("M.Pharm in Health Informatics, Silpakorn University","เภสัชศาสตรมหาบัณฑิต สาขาสารสนเทศศาสตร์ทางสุขภาพ มหาวิทยาลัยศิลปากร","藥學碩士（健康資訊學），泰國藝術大學（Silpakorn University）","シラパコーン大学 薬学修士（医療情報学）")},
+{y:"2016",t:T("B.Pharm, second-class honours, Chiang Mai University","เภสัชศาสตรบัณฑิต (เกียรตินิยมอันดับ 2) มหาวิทยาลัยเชียงใหม่","藥學學士（二等榮譽），清邁大學","チェンマイ大学 薬学士（第二級優等）")}
+];
+const AWD=[
+{y:"2026",t:T("Selected for the High Performance and Potential System (HiPPS), cohort 22, fiscal year 2027, Office of the Permanent Secretary, Ministry of Public Health","ได้รับคัดเลือกเข้าสู่ระบบข้าราชการผู้มีผลสัมฤทธิ์สูง (HiPPS) รุ่นที่ 22 ประจำปีงบประมาณ 2570 สำนักงานปลัดกระทรวงสาธารณสุข","獲選泰國衛生部常務次長辦公室高績效人才制度（HiPPS）第22期（2027會計年度）","タイ保健省次官事務所のハイパフォーマンス人材制度（HiPPS）第22期（2027会計年度）に選抜")},
+{y:"2023",t:T("Thai youth delegate, JENESYS 2023 exchange for the 50th year of ASEAN–Japan friendship, Tokyo","ตัวแทนเยาวชนไทย โครงการ JENESYS 2023 ครบรอบ 50 ปีมิตรภาพอาเซียน–ญี่ปุ่น ณ กรุงโตเกียว","泰國青年代表，JENESYS 2023 東協—日本友好合作50週年交流計畫（東京）","JENESYS 2023（日ASEAN友好協力50周年）タイ青年代表として東京で交流")},
+{y:"2022",t:T("Outstanding Young Pharmacist, Association of Hospital Pharmacy (Thailand)","เภสัชกรดีเด่นรุ่นเยาว์ สมาคมเภสัชกรโรงพยาบาลแห่งประเทศไทย","傑出青年藥師獎，泰國醫院藥師協會","優秀若手薬剤師賞（タイ病院薬剤師協会）")},
+{y:"2022",t:T("First runner-up, infographic design contest, National Health Assembly","รองชนะเลิศอันดับ 1 ประกวดออกแบบอินโฟกราฟิก สมัชชาสุขภาพแห่งชาติ","資訊圖表設計比賽 亞軍，泰國國家健康大會","国民保健総会 インフォグラフィックコンテスト 準優勝")},
+{y:"2016",t:T("Second runner-up, infographic design contest, FDA Thailand","รองชนะเลิศอันดับ 2 ประกวดออกแบบอินโฟกราฟิก สำนักงานคณะกรรมการอาหารและยา","資訊圖表設計比賽 季軍，泰國食品藥物管理局","タイ食品医薬品局 インフォグラフィックコンテスト 3位")},
+{y:"",t:T("IC3 Digital Literacy Certification (GS5): Computing Fundamentals and Key Applications","ใบรับรอง IC3 Digital Literacy (GS5): Computing Fundamentals และ Key Applications","IC3 數位素養認證（GS5）：Computing Fundamentals、Key Applications","IC3デジタルリテラシー認定（GS5）：Computing Fundamentals・Key Applications")}
+];
+const TALKS=[
+{d:"2026-07",t:T("AI chatbots for medical cannabis questions; IT basics and data for medication risk management","การประยุกต์ใช้เอไอแชทบอทเพื่อตอบคำถามเรื่องกัญชาทางการแพทย์ และการใช้ข้อมูลเพื่อบริหารความเสี่ยงระบบยา","應用AI聊天機器人回答醫療大麻問題；資訊科技基礎與數據輔助藥物風險管理","医療大麻Q&AへのAIチャットボット活用、IT基礎と薬物リスク管理のためのデータ活用"),v:T("B.Pharm course 466547, Chiang Mai University","วิชา 466547 หลักสูตรเภสัชศาสตรบัณฑิต มหาวิทยาลัยเชียงใหม่","清邁大學 藥學士課程 466547","チェンマイ大学 薬学士課程 466547")},
+{d:"2026-01",t:T("IT and innovation for medication management and patient care","การประยุกต์ใช้เทคโนโลยีสารสนเทศและนวัตกรรมเพื่อการจัดการระบบยาและการบริบาลผู้ป่วย","資訊科技與創新於藥物管理及病人照護之應用","薬物管理と患者ケアのためのIT・イノベーション活用"),v:T("M.Pharm course 462725, Chiang Mai University","วิชา 462725 หลักสูตรเภสัชศาสตรมหาบัณฑิต มหาวิทยาลัยเชียงใหม่","清邁大學 藥學碩士課程 462725","チェンマイ大学 薬学修士課程 462725")},
+{d:"2025-10",t:T("“AI, Make It Pretty!” Seeing more than numbers, because data shouldn't end in a table","“AI, Make It Pretty!” มองเห็นมากกว่าตัวเลข เพราะข้อมูลไม่ควรจบที่ตาราง","「AI, Make It Pretty!」看見數字以外的意義，數據不該止於表格","「AI, Make It Pretty!」数字の先を見る：データは表で終わらせない"),v:T("Health Region 4 staff development, Lopburi","โครงการพัฒนาศักยภาพบุคลากร เขตสุขภาพที่ 4 จังหวัดลพบุรี","第4衛生區人員培訓（華富里）","第4保健区 職員研修（ロッブリー）")},
+{d:"2025-07",t:T("Building web apps with generative AI for pharmacy work","การสร้าง Web app ด้วย generative AI เพื่อพัฒนางานทางเภสัชกรรม","運用生成式AI打造藥事工作網頁應用","生成AIで薬剤業務のWebアプリを作る"),v:T("Health Region 4 IT and AI workshop, Nakhon Nayok","โครงการพัฒนาศักยภาพบุคลากรด้าน IT และ AI เขตสุขภาพที่ 4 จังหวัดนครนายก","第4衛生區 資訊科技與AI研習（那空那育）","第4保健区 IT・AI研修（ナコーンナーヨック）")},
+{d:"2024-08",t:T("Chatbots and AI in the medication management system","CHATBOT and AI in medication management system","藥物管理系統中的聊天機器人與AI","薬物管理システムにおけるチャットボットとAI"),v:T("B.Pharm course, Chiang Mai University","วิชา MMS and Hospital Accreditation หลักสูตรเภสัชศาสตรบัณฑิต มหาวิทยาลัยเชียงใหม่","清邁大學 藥學士課程","チェンマイ大学 薬学士課程")},
+{d:"2024-07",t:T("Developing pharmacy work and driving pharmacy technology","การพัฒนางานและขับเคลื่อนเทคโนโลยีด้านเภสัชกรรม","藥事工作發展與藥學科技推動","薬剤業務の改善と薬学テクノロジーの推進"),v:T("Lopburi Provincial Public Health Office","สำนักงานสาธารณสุขจังหวัดลพบุรี","華富里府衛生局","ロッブリー県保健事務所")},
+{d:"2024-01",t:T("Workflows and chatbot innovations to support pharmacists","การสร้าง workflow และนวัตกรรมตัวอย่างจาก chatbot เพื่อสนับสนุนการทำงานระบบยาของเภสัชกร","以工作流程與聊天機器人創新支援藥師工作","薬剤師業務を支えるワークフローとチャットボットの事例"),v:T("M.Pharm programme, Chiang Mai University","หลักสูตรเภสัชศาสตรมหาบัณฑิต มหาวิทยาลัยเชียงใหม่","清邁大學 藥學碩士課程","チェンマイ大学 薬学修士課程")},
+{d:"2022-08",t:T("Developing chatbots to support pharmacists' work","การพัฒนา chatbot เพื่อสนับสนุนการทำงานระบบยาของเภสัชกร","開發聊天機器人支援藥師工作","薬剤師業務を支えるチャットボット開発"),v:T("Lopburi Provincial Public Health Office","สำนักงานสาธารณสุขจังหวัดลพบุรี","華富里府衛生局","ロッブリー県保健事務所")}
+];
+const CMU=T("Chiang Mai University","มหาวิทยาลัยเชียงใหม่","清邁大學","チェンマイ大学");
+const CMW=T("Clinical pharmacy workshop, Chiang Mai","ประชุมเชิงปฏิบัติการเภสัชกรรมคลินิก เชียงใหม่","臨床藥學工作坊（清邁）","臨床薬学ワークショップ（チェンマイ）");
+const OLDER=[
+{d:"2023-12",t:T("Basic Excel for managing medication data","การใช้ Excel พื้นฐานเพื่อการจัดการข้อมูลสารสนเทศในระบบยา","以Excel管理藥物資料入門","薬物データ管理のためのExcel基礎"),v:CMU},
+{d:"2023-06",t:T("R2R from information technology in the medication management system","R2R from Information technology in Medication Management System","資訊科技於藥物管理系統之R2R","薬物管理システムにおけるITからのR2R"),v:CMW},
+{d:"2023-03",t:T("IT and Excel upskilling for pharmacists in medication management","Application of Information Technology & Upskills Excel for pharmacist in MMS","藥師的資訊科技應用與Excel進階","薬剤師のためのIT活用とExcelスキルアップ"),v:CMW},
+{d:"2022-11",t:T("IT and Excel upskilling for pharmacists in medication management (online)","Application of Information Technology & Upskills Excel for pharmacist in MMS (ออนไลน์)","藥師的資訊科技應用與Excel進階（線上）","薬剤師のためのIT活用とExcelスキルアップ（オンライン）"),v:CMW},
+{d:"2022-06",t:T("Basic Excel and databases for medication risk problems","Basic excel and/or database เพื่อแก้ปัญหาความเสี่ยงในระบบยาด้วยเทคโนโลยีสารสนเทศ","以Excel與資料庫解決藥物風險問題","薬物リスク対策のためのExcel・データベース基礎"),v:CMW},
+{d:"2022",t:T("Excel and data management for pharmacy students, years 2–5","Upskill Microsoft Excel and data management นักศึกษาเภสัชศาสตร์ ชั้นปีที่ 2–5","藥學系2至5年級學生 Excel與資料管理","薬学生（2〜5年）向けExcel・データ管理"),v:CMU},
+{d:"2021",t:T("Activity-based Excel training for third-year pharmacy students","Upskill Microsoft Excel การเรียนรู้ผ่านกิจกรรม นักศึกษาเภสัชศาสตร์ ชั้นปีที่ 3","藥學系三年級學生 活動式Excel課程","薬学部3年生向け 体験型Excel講座"),v:CMU},
+{d:"2019-12",t:T("Update in medication management system and rational drug use","Update in Medication Management System and Rational Drug Use","藥物管理系統與合理用藥新知","薬物管理システムと合理的薬物使用の最新動向"),v:CMW},
+{d:"2018-12",t:T("Evidence and data analysis to support the RDU service plan","Evidence-based to support RDU service plan","以實證與數據分析支援RDU服務計畫","RDUサービスプランを支えるエビデンスとデータ分析"),v:CMW},
+{d:"2018-06",t:T("Basic data analysis for pharmaceutical research","Basic Data Analysis for Pharmaceutical Research","藥學研究基礎數據分析","薬学研究のための基礎データ分析"),v:CMW}
+];
+const ORAL=T("Oral","บรรยาย","口頭","口頭"),POST=T("Poster","โปสเตอร์","海報","ポスター");
+const PRES=[
+{y:"2023",k:ORAL,t:T("Web app for outpatient and inpatient pharmaceutical care indicators · pharmacy information systems meeting, Bangkok","การพัฒนาเว็บแอปพลิเคชันเพื่อเก็บข้อมูลตัวชี้วัดการบริบาลเภสัชกรรมผู้ป่วยนอกและผู้ป่วยใน · กรุงเทพฯ","門診與住院藥事照護指標網頁應用 · 藥事資訊研討會（曼谷）","外来・入院の薬学的ケア指標Webアプリ・薬剤情報会議（バンコク）")},
+{y:"2022",k:POST,t:T("Mobile application for pharmacy work · Health Region 4 conference, Ayutthaya","การพัฒนาแอปพลิเคชันบนโทรศัพท์มือถือสำหรับงานทางเภสัชกรรม · เขตสุขภาพที่ 4 พระนครศรีอยุธยา","藥事工作手機應用程式 · 第4衛生區研討會（大城）","薬剤業務向けモバイルアプリ・第4保健区会議（アユタヤ）")},
+{y:"2019",k:ORAL,t:T("Temperature and humidity monitoring system · Ministry of Public Health annual conference, Pattaya","การพัฒนาระบบบันทึกและติดตามอุณหภูมิและความชื้น · ประชุมวิชาการกระทรวงสาธารณสุข พัทยา","溫濕度紀錄與監測系統 · 泰國衛生部年度學術會議（芭達雅）","温湿度記録・監視システム・タイ保健省年次学術会議（パタヤ）")},
+{y:"2019",k:ORAL,t:T("Temperature and humidity monitoring system · “Pharmacy in the Future” conference","การพัฒนาระบบบันทึกและติดตามอุณหภูมิและความชื้น · งาน “เภสัชกรรมในอนาคต”","溫濕度紀錄與監測系統 · 「未來藥學」研討會","温湿度記録・監視システム・「未来の薬学」会議")},
+{y:"2018",k:POST,t:T("Promoting rational antibiotic use in acute diarrhoea and respiratory infections · Faculty of Pharmacy, Chiang Mai University","การส่งเสริมการใช้ยาปฏิชีวนะอย่างสมเหตุสมผลในโรคอุจจาระร่วงเฉียบพลันและโรคติดเชื้อทางเดินหายใจ · คณะเภสัชศาสตร์ มช.","促進急性腹瀉與呼吸道感染之抗生素合理使用 · 清邁大學藥學院","急性下痢・気道感染症における抗菌薬適正使用の推進・チェンマイ大学薬学部")},
+{y:"2016",k:ORAL,t:T("RDU hospital programme at Ban Mi Hospital · R2R in Education Regional Conference, Phrae","การดำเนินงาน RDU hospital ของโรงพยาบาลบ้านหมี่ · R2R in Education Regional Conference แพร่","Ban Mi 醫院合理用藥醫院計畫 · R2R教育區域會議（帕府）","バーンミー病院のRDU病院の取り組み・R2R教育地域会議（プレー）")}
+];
+const PUB=T("Rattanaphanit N, et al. Development of an AI chatbot to answer questions on medical cannabis [in Thai]. Thai Journal of Hospital Pharmacy. 2025;35(2):147–59.","ณัฐสิทธิ์ รัตนพาณิชย์, ลาวัลย์ ศรัทธาพุธ, นัทที พรประภา. การพัฒนาเอไอแชทบอทเพื่อตอบคำถามเรื่องกัญชาทางการแพทย์. วารสารเภสัชกรรมโรงพยาบาล. 2568;35(2):147–59.","Rattanaphanit N 等。開發回答醫療大麻問題的AI聊天機器人（泰文）。泰國醫院藥學期刊 2025;35(2):147–59。","Rattanaphanit N ほか．医療大麻に関する質問に答えるAIチャットボットの開発（タイ語）．タイ病院薬学誌．2025;35(2):147–59．");
+const TALK_TOTAL=TALKS.length+OLDER.length;
+
+const pat=id=>`<defs><pattern id="p-${id}" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="currentColor" opacity=".2"/></pattern></defs><rect width="320" height="150" fill="url(#p-${id})"/>`;
+const COV={
+rx:()=>{let s="";for(let i=0;i<10;i++){s+=`<rect x="${i*32}" y="0" width="32" height="30" fill="${i%2?"currentColor":"#fff"}"/><circle cx="${i*32+16}" cy="30" r="16" fill="${i%2?"currentColor":"#fff"}"/>`}s+=`<rect x="30" y="112" width="260" height="38" fill="currentColor" opacity=".85"/>`;for(let i=0;i<5;i++){const x=62+i*42;s+=`<rect x="${x}" y="76" width="28" height="36" rx="6" fill="#fff" stroke="currentColor" stroke-width="3"/><rect x="${x+3}" y="66" width="22" height="11" rx="3" fill="currentColor"/><rect x="${x+6}" y="88" width="16" height="10" rx="2" fill="currentColor" opacity="${.3+i*.12}"/>`}return s},
+pd:()=>`<circle cx="150" cy="70" r="44" fill="#fff" stroke="currentColor" stroke-width="10"/><line x1="183" y1="102" x2="226" y2="140" stroke="currentColor" stroke-width="16" stroke-linecap="round"/><path d="M128 86V68l22-18 22 18v18z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><rect x="144" y="72" width="12" height="14" fill="currentColor"/><g transform="rotate(-30 262 46)"><rect x="236" y="34" width="52" height="24" rx="12" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M262 34h14a12 12 0 0 1 0 24h-14z" fill="currentColor"/></g>`,
+rk:()=>{let s=`<rect x="36" y="26" width="160" height="56" rx="24" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M70 80l-8 18 22-16" fill="#fff" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="60" y="44" width="100" height="8" rx="4" fill="currentColor" opacity=".5"/><rect x="60" y="58" width="70" height="8" rx="4" fill="currentColor" opacity=".3"/><rect x="110" y="92" width="150" height="44" rx="20" fill="currentColor"/><rect x="132" y="108" width="90" height="8" rx="4" fill="#fff" opacity=".8"/><g transform="translate(262 82)">`;[-64,-32,0,32,64].forEach((a,i)=>{s+=`<ellipse rx="7" ry="${i==2?30:24}" transform="rotate(${a}) translate(0 -${i==2?30:24})" fill="currentColor"/>`});return s+`<rect x="-2" y="0" width="4" height="22" fill="currentColor"/></g>`},
+ind:()=>{let s=`<rect x="50" y="18" width="220" height="124" rx="12" fill="#fff" stroke="currentColor" stroke-width="3"/><line x1="50" y1="42" x2="270" y2="42" stroke="currentColor" stroke-width="3"/><circle cx="66" cy="30" r="4" fill="currentColor"/><circle cx="80" cy="30" r="4" fill="currentColor" opacity=".5"/>`;[40,62,30,78,52,92].forEach((h,i)=>{s+=`<rect x="${80+i*28}" y="${130-h}" width="18" height="${h}" rx="3" fill="currentColor" opacity="${i%2?.45:1}"/>`});return s},
+mob:()=>{let s=`<rect x="118" y="12" width="84" height="160" rx="16" fill="#fff" stroke="currentColor" stroke-width="4"/><rect x="146" y="20" width="28" height="6" rx="3" fill="currentColor"/>`;for(let i=0;i<4;i++)s+=`<rect x="130" y="${38+i*26}" width="60" height="18" rx="5" fill="currentColor" opacity="${.2+i*.2}"/>`;return s+`<g transform="rotate(25 60 70)"><rect x="34" y="58" width="52" height="24" rx="12" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M60 58h14a12 12 0 0 1 0 24H60z" fill="currentColor"/></g><circle cx="256" cy="96" r="16" fill="#fff" stroke="currentColor" stroke-width="3"/><line x1="245" y1="96" x2="267" y2="96" stroke="currentColor" stroke-width="3"/>`},
+tmp:()=>{let s=`<rect x="108" y="16" width="28" height="96" rx="14" fill="#fff" stroke="currentColor" stroke-width="4"/><circle cx="122" cy="120" r="20" fill="currentColor"/><rect x="117" y="48" width="10" height="72" rx="5" fill="currentColor"/>`;for(let i=0;i<5;i++)s+=`<line x1="142" y1="${28+i*14}" x2="${i%2?150:156}" y2="${28+i*14}" stroke="currentColor" stroke-width="3"/>`;return s+`<path d="M210 26c0 0-34 44-34 70a34 34 0 0 0 68 0c0-26-34-70-34-70z" fill="currentColor" opacity=".85"/><path d="M196 92a14 14 0 0 0 14 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`},
+ill:()=>`<path d="M20 116c40-40 70 20 110-14s60-40 90-6 50 10 80-20" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><g transform="rotate(35 230 60)"><path d="M210 20h40v50l-20 34-20-34z" fill="#fff" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M210 20h40v16h-40z" fill="currentColor"/><line x1="230" y1="70" x2="230" y2="100" stroke="currentColor" stroke-width="3"/><circle cx="230" cy="70" r="5" fill="currentColor"/></g>`,
+book:()=>`<path d="M160 52c-30-18-70-20-110-12v86c40-8 80-6 110 12z" fill="#fff" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M160 52c30-18 70-20 110-12v86c-40-8-80-6-110 12z" fill="#fff" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><line x1="160" y1="52" x2="160" y2="138" stroke="currentColor" stroke-width="3"/><circle cx="104" cy="80" r="16" fill="currentColor" opacity=".8"/><path d="M190 96q20-26 50-10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M236 20l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="currentColor"/>`
+};
+const COL={game:["var(--cort)","var(--cori)"],app:["var(--cobt)","var(--cobi)"],design:["var(--sun)","var(--suni)"]};
+const cover=w=>{const [bg,fg]=COL[w.cat];return `<svg class="cover" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" style="background:${bg};color:${fg}" aria-hidden="true">${pat(w.id)}${COV[w.id]()}</svg>`};
+
+const FACTS=[T("Ban Mi Hospital, Thailand","โรงพยาบาลบ้านหมี่ ประเทศไทย","泰國 Ban Mi 醫院","タイ・バーンミー病院"),T("Now at KMU, Kaohsiung, Taiwan","ตอนนี้อยู่ที่ KMU เกาสง ไต้หวัน","目前在台灣高雄醫學大學","現在 台湾・高雄医学大学")];
+if(!AT_KMU){
+ UI.nowAt=T("HiPPS talent, Ministry of Public Health, Thailand","ข้าราชการผู้มีผลสัมฤทธิ์สูง (HiPPS) กระทรวงสาธารณสุข","泰國衛生部 高績效潛力人才（HiPPS）","タイ保健省 HiPPS（高業績・高潜在力人材）");
+ UI.aboutP=T("A hospital pharmacist who builds tools, teaches and draws. In 2026 I trained at Kaohsiung Medical University in Taiwan.","เภสัชกรโรงพยาบาลที่ชอบสร้างเครื่องมือ สอน และวาดภาพ ปี 2569 ได้ไปเรียนรู้ที่มหาวิทยาลัยการแพทย์เกาสง ไต้หวัน","一位會做工具、教學、也畫畫的醫院藥師，2026年曾在台灣高雄醫學大學研習。","ツールを作り、教え、絵も描く病院薬剤師。2026年に台湾の高雄医学大学で研修しました。");
+ TL.forEach(e=>{if(e.hot&&/TEEP/.test(e.t.en))e.hot=0});
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lang="en",filter="all";
+const L=o=>typeof o==="string"?o:(o[lang]||o.en);
+const yr=y=>typeof y==="object"?L(y):(lang==="th"?String(y).replace(/\d{4}/g,m=>+m+543):y);
+const LOC={en:"en-GB",th:"th-TH",zh:"zh-TW",ja:"ja-JP"};
+const dt=d=>{const [y,m]=d.split("-");if(!m)return yr(y);return new Intl.DateTimeFormat(LOC[lang],{year:"numeric",month:"short"}).format(new Date(+y,+m-1,1))};
+const nPhotos=n=>n===1&&lang==="en"?"photo":L(UI.photos);
+const shot=(g,i,label)=>{const it=IMGS[g][i];return `<button type="button" class="shot" data-g="${g}" data-i="${i}" aria-label="${esc(L(UI.view))}: ${esc(label||L(it[1]))}"><img src="img/${it[0]}.jpg" alt="" loading="lazy"></button>`};
+const strip=g=>IMGS[g].map((_,i)=>shot(g,i)).join("");
+const $=id=>document.getElementById(id);
+function render(){
+  document.documentElement.lang={en:"en",th:"th",zh:"zh-Hant",ja:"ja"}[lang];
+  document.querySelectorAll("[data-k]").forEach(el=>{const v=UI[el.dataset.k];if(v)el.textContent=L(v)});
+  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  $("name").textContent=lang==="th"?"ภก.ณัฐสิทธิ์ รัตนพาณิชย์":"Nattasit Rattanaphanit";
+  $("brandName").textContent=lang==="th"?"ณัฐสิทธิ์ รัตนพาณิชย์":"Nattasit Rattanaphanit";
+  const years=new Date().getFullYear()-2017;
+  $("stats").innerHTML=[[years,"sYears"],[WORKS.length,"sWorks"],[140,"sHosp"],[TALK_TOTAL,"sTalks"]].map(([n,k])=>`<div><b>${n}</b><span>${esc(L(UI[k]))}</span></div>`).join("");
+  $("chips").innerHTML=[["all","fAll"],["game","fGame"],["app","fApp"],["design","fDesign"]].map(([c,k])=>`<button type="button" class="chip" id="f-${c}" data-f="${c}" aria-pressed="${filter===c}">${esc(L(UI[k]))}</button>`).join("");
+  $("grid").innerHTML=WORKS.filter(w=>filter==="all"||w.cat===filter).map(w=>{const g=IMGS[w.id];
+    const top=g?`<button type="button" class="shot" data-g="${w.id}" data-i="0" aria-label="${esc(L(UI.view))}: ${esc(L(w.t))}"><img src="img/${w.cv||g[0][0]}.jpg" alt="" loading="lazy"><span class="count">${g.length} ${esc(nPhotos(g.length))}</span></button>`:cover(w);
+    return `<article class="card">${top}<div class="cbody"><div class="meta"><span class="tag t-${w.cat}">${esc(L(UI[CAT[w.cat]]))}${w.y?" · "+esc(yr(w.y)):""}</span></div><h3>${esc(L(w.t))}</h3><p>${esc(L(w.d))}</p><div class="note">${esc(L(w.n))}</div>${w.link?`<div class="go"><a href="${esc(w.link)}" target="_blank" rel="noopener">${esc(L(UI[w.lk]))} →</a></div>`:""}</div></article>`}).join("");
+  $("pmap").innerHTML=pathMap();planHTML();
+  $("route").innerHTML=PATH.map((p,i)=>`<li data-ri="${i}">${p.y?`<span class="yr">${esc(yr(p.y))}</span>`:""}<b>${esc(L(p.c))}</b><span>${esc(L(p.d))}</span></li>`).join("");
+  $("str").innerHTML=STR.map(s=>`<div><b>${esc(L(s.t))}</b><p>${esc(L(s.d))}</p></div>`).join("");
+  $("tools").innerHTML=TOOLS.map(t=>`<div><em>${esc(L(t.g))}</em><p style="margin:0">${t.i.map(x=>`<span>${esc(L(x))}</span>`).join("")}</p></div>`).join("");
+  $("beyond").innerHTML=`${shot("hobby",0)}${FUN}<div class="in"><h3 class="sub" style="margin:0">${esc(L(UI.beyondH))}</h3><p>${esc(L(UI.beyondP))}</p></div>`;
+  $("teamPic").innerHTML=shot("team",0);
+  $("awdPics").innerHTML=strip("awards");$("talkPics").innerHTML=strip("talks");
+  $("tl").innerHTML=TL.map(e=>`<li class="${e.hot?"hot":""}"><span class="yr">${esc(yr(e.y))}${e.now?" – "+esc(L(UI.now)):""}</span><b>${esc(L(e.t))}</b><span>${esc(L(e.o))}</span>${e.a?`<span class="also">${esc(L(e.a))}</span>`:""}</li>`).join("");
+  const rows=a=>a.map(e=>`<li><span class="y">${esc(yr(e.y))}</span><span>${e.k?`<span class="kind">${esc(L(e.k))}</span>`:""}${esc(L(e.t))}</span></li>`).join("");
+  $("edu").innerHTML=rows(EDU);$("awd").innerHTML=rows(AWD);$("pres").innerHTML=rows(PRES);
+  const talk=a=>a.map(e=>`<li><span class="d">${esc(dt(e.d))}</span><div><b>${esc(L(e.t))}</b><span>${esc(L(e.v))}</span></div></li>`).join("");
+  $("talkList").innerHTML=talk(TALKS);$("olderList").innerHTML=talk(OLDER);
+  $("moreSum").textContent=`${L(UI.more)} (${OLDER.length})`;
+  $("pub").innerHTML=`${esc(L(PUB))} <a href="https://he02.tci-thaijo.org/index.php/TJHP/article/view/272224" target="_blank" rel="noopener">${esc(L(UI.read))} →</a>`;
+}
+function setLang(l){lang=l;try{localStorage.setItem("pf-lang",l)}catch(e){}render()}
+document.querySelector(".langs").addEventListener("click",e=>{const b=e.target.closest("button[data-lang]");if(b)setLang(b.dataset.lang)});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){filter=b.dataset.f;render()}});
+$("copy").addEventListener("click",()=>{const b=$("copy");Promise.resolve().then(()=>navigator.clipboard.writeText("nattasitrx@gmail.com")).then(()=>{b.textContent=L(UI.copied);setTimeout(()=>b.textContent=L(UI.copy),1800)}).catch(()=>{})});
+let gId=null,gI=0;
+const lb=$("lb");
+function show(){const a=IMGS[gId],it=a[gI];$("lbImg").src=`img/${it[0]}.jpg`;$("lbImg").alt=L(it[1]);$("lbCap").textContent=L(it[1]);$("lbN").textContent=a.length>1?`${gI+1} / ${a.length}`:"";$("lbPrev").hidden=$("lbNext").hidden=a.length<2}
+function openG(id,i){gId=id;gI=i||0;show();try{lb.showModal()}catch(e){lb.setAttribute("open","")}}
+const step=d=>{if(!gId)return;const n=IMGS[gId].length;gI=(gI+d+n)%n;show()};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b)openG(b.dataset.g,+b.dataset.i||0)});
+{const pm=$("pmap"),rt=$("route"),pick=e=>{const t=e.target.closest("[data-pi],[data-ri]");return t?+(t.dataset.pi??t.dataset.ri):-1};
+pm.addEventListener("pointerover",e=>{const i=pick(e);if(i>=0)pathHL(i)});pm.addEventListener("pointerleave",()=>pathHL(-1));pm.addEventListener("click",e=>{const i=pick(e);if(i>=0)pathHL(i)});
+rt.addEventListener("pointerover",e=>{const i=pick(e);if(i>=0)pathHL(i)});rt.addEventListener("pointerleave",()=>pathHL(-1));rt.addEventListener("click",e=>{const i=pick(e);if(i>=0)pathHL(i)})}
+$("lbPrev").addEventListener("click",()=>step(-1));$("lbNext").addEventListener("click",()=>step(1));
+$("lbClose").addEventListener("click",()=>lb.close());
+lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+lb.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+let x0=null;$("lbImg").addEventListener("pointerdown",e=>{x0=e.clientX});$("lbImg").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)step(dx<0?1:-1);else step(1)});
+let saved=null;try{saved=localStorage.getItem("pf-lang")}catch(e){}
+const nav=(navigator.language||"en").toLowerCase();
+lang=saved||(nav.startsWith("th")?"th":nav.startsWith("zh")?"zh":nav.startsWith("ja")?"ja":"en");
+render();
+{const rm=matchMedia("(prefers-reduced-motion: reduce)");const pz=()=>document.querySelectorAll("svg.fun").forEach(v=>{try{rm.matches?v.pauseAnimations():v.unpauseAnimations()}catch(e){}});pz();rm.addEventListener?.("change",pz);new MutationObserver(pz).observe($("beyond"),{childList:true});
+if("IntersectionObserver"in window&&!rm.matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+const tag=()=>document.querySelectorAll(".card,.lvl,.str>div,.box,.beyond,.pmap,.strip,.wide").forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;if(el.getBoundingClientRect().top>innerHeight){el.classList.add("rv");io.observe(el)}});
+tag();new MutationObserver(tag).observe(document.body,{childList:true,subtree:true})}}
+}
+</script>
+</body>
+</html>
