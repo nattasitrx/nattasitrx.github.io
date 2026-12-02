@@ -314,6 +314,7 @@ dialog.lb::backdrop{background:rgba(8,10,20,.9)}
         <div class="btns">
           <a class="btn solid" href="#work" data-k="bWork">See my work</a>
           <a class="btn ghost" href="#contact" data-k="bMail">Contact me</a>
+          <a class="btn ghost" id="cvtop" href="cv/cv-en.pdf" download data-k="cvdl">Download CV (PDF)</a>
         </div>
       </div>
     </div>
@@ -709,7 +710,7 @@ function render(){
     const one=(k,src)=>`<button type="button" class="shot" data-g="${w.id}" data-i="${k}" aria-label="${esc(L(UI.view))}: ${esc(L(g[k][1]))}">${k===0&&w.clip?`<video class="clip" src="img/${w.clip}.mp4" poster="img/${src}.webp" muted loop playsinline preload="none" aria-hidden="true"></video>`:`<img src="img/${src}.webp" alt="" loading="lazy">`}</button>`;
     const top=!g?cover(w):g.length<2?one(0,w.cv||g[0][0]).replace("</button>",`<span class="count">1 ${esc(nPhotos(1))}</span></button>`):`<div class="car"><div class="trk">${g.map((it,k)=>one(k,k===0&&w.cv?w.cv:it[0])).join("")}</div><span class="count">1/${g.length}</span><div class="dots">${g.map((_,k)=>`<i${k?"":' class="on"'}></i>`).join("")}</div><button type="button" class="cnav p" data-cn="-1" aria-label="‹">‹</button><button type="button" class="cnav n" data-cn="1" aria-label="›">›</button></div>`;
     return `<article class="card" id="${slug(w)}">${top}<div class="cbody"><div class="meta"><button type="button" class="cl" data-cl="${slug(w)}" aria-label="${esc(L(UI.lnk))}" title="${esc(L(UI.lnk))}">🔗</button><span class="tag t-${w.cat}">${esc(L(UI[CAT[w.cat]]))}${w.y?" · "+esc(yr(w.y)):""}</span></div><h3>${esc(L(w.t))}</h3><p>${esc(L(w.d))}</p><div class="note">${esc(L(w.n))}</div>${w.link?`<div class="go"><a href="${esc(w.link)}" target="_blank" rel="noopener">${esc(L(UI[w.lk]))} →</a></div>`:""}</div></article>`}).join("");
-  $("cvdl").href=`cv/cv-${lang}.pdf`;$("cvdl").setAttribute("download",`Nattasit-Rattanaphanit-CV-${lang}.pdf`);
+  ["cvdl","cvtop"].forEach(id=>{$(id).href=`cv/cv-${lang}.pdf`;$(id).setAttribute("download",`Nattasit-Rattanaphanit-CV-${lang}.pdf`)});
   $("pmap").innerHTML=pathMap();planHTML();
   $("route").innerHTML=PATH.map((p,i)=>`<li data-ri="${i}">${p.y?`<span class="yr">${esc(yr(p.y))}</span>`:""}<b>${esc(L(p.c))}</b><span>${esc(L(p.d))}</span></li>`).join("");
   $("str").innerHTML=STR.map(s=>`<div><b>${esc(L(s.t))}</b><p>${esc(L(s.d))}</p></div>`).join("");
@@ -765,7 +766,7 @@ render();
  document.addEventListener("click",e=>{const t=e.target;
   const g=t.closest("[data-g]");if(g){pfA("photos",{work:g.dataset.g,i:+g.dataset.i||0});return}
   const a=t.closest("a");if(a){const h=a.getAttribute("href")||"";const card=a.closest(".card");
-   if(a.id==="cvdl")pfA("cv_download",{});
+   if(a.id==="cvdl"||a.id==="cvtop")pfA("cv_download",{from:a.id==="cvtop"?"top":"bottom"});
    else if(card)pfA("work_link",{work:card.id,url:h});
    else if(/github\.com|instagram\.com|mailto:/.test(h))pfA("contact",{kind:h.startsWith("mailto")?"email":h.includes("github")?"github":"instagram"});
    return}
