@@ -46,6 +46,20 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:10
 .links{display:flex;flex-wrap:wrap;gap:4px 18px}
 .links a{text-decoration:none;color:var(--mut);font-weight:500;padding:8px 0;font-size:15px}
 .links a:hover{color:var(--ink)}
+.links a.on{color:var(--cobi)}
+section[id],header[id]{scroll-margin-top:72px}
+.totop{position:fixed;right:16px;bottom:18px;z-index:6;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--cobi);font-size:22px;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.16);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+@media(max-width:600px){
+ nav .wrap{padding-bottom:0;flex-wrap:wrap;gap:8px 10px}
+ nav .brand{flex:1;min-width:0}
+ nav #brandName{display:none}
+ section[id],header[id]{scroll-margin-top:104px}
+ .links{display:flex!important;flex-wrap:nowrap;order:3;flex:1 1 100%;overflow-x:auto;gap:8px;margin:0 calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .links::-webkit-scrollbar{display:none}
+ .links a{flex:none;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:14px;color:var(--ink)}
+ .links a.on{background:var(--cobi);border-color:var(--cobi);color:var(--bg)}
+}
 .langs{display:flex;background:var(--cobt);border-radius:999px;padding:3px}
 .langs button{font:600 14px/1 inherit;color:var(--mut);background:none;border:0;border-radius:999px;min-width:44px;height:36px;padding:0 10px;cursor:pointer}
 .langs button[aria-pressed=true]{background:var(--cob);color:#fff}
@@ -261,6 +275,7 @@ dialog.lb::backdrop{background:rgba(8,10,20,.9)}
     <button type="button" id="l-ja" data-lang="ja" aria-pressed="false">日本語</button>
   </div>
 </div></nav>
+<button type="button" class="totop" id="totop" aria-label="Back to top">↑</button>
 
 <header class="hero band" id="top"><div class="wrap">
   <div class="hgrid">
@@ -696,6 +711,10 @@ let saved=null;try{saved=localStorage.getItem("pf-lang")}catch(e){}
 const nav=(navigator.language||"en").toLowerCase();
 lang=saved||(nav.startsWith("th")?"th":nav.startsWith("zh")?"zh":nav.startsWith("ja")?"ja":"en");
 render();
+{const tt=$("totop"),ls=[...document.querySelectorAll(".links a")],secs=ls.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+tt.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+let tk=0;const upd=()=>{tk=0;tt.classList.toggle("show",scrollY>innerHeight*.8);let cur=-1;secs.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight*.35)cur=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs.length-1;ls.forEach((a,i)=>{const on=i===cur;if(on!==a.classList.contains("on")){a.classList.toggle("on",on);if(on&&a.parentElement.scrollWidth>a.parentElement.clientWidth){const L=a.parentElement;L.scrollTo({left:a.offsetLeft-(L.clientWidth-a.offsetWidth)/2})}}})};
+addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});upd()}
 {const rm=matchMedia("(prefers-reduced-motion: reduce)");const pz=()=>document.querySelectorAll("svg.fun").forEach(v=>{try{rm.matches?v.pauseAnimations():v.unpauseAnimations()}catch(e){}});pz();rm.addEventListener?.("change",pz);new MutationObserver(pz).observe($("beyond"),{childList:true});
 if("IntersectionObserver"in window&&!rm.matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
 const tag=()=>document.querySelectorAll(".card,.lvl,.str>div,.box,.beyond,.pmap,.strip,.wide").forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;if(el.getBoundingClientRect().top>innerHeight){el.classList.add("rv");io.observe(el)}});
