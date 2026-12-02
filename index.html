@@ -73,6 +73,18 @@ html[lang=th] h1{line-height:1.25;letter-spacing:0;font-size:clamp(36px,4.8vw,60
 .who{font-weight:600;font-size:17px;margin:18px 0 0;color:var(--ink)}
 .who span{color:var(--mut);font-weight:500}
 .intro{font-size:18px;line-height:1.65;color:var(--mut);max-width:58ch;margin:12px 0 28px}
+.qr{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:13px}
+.qr img{display:block;width:132px;height:132px;border-radius:12px;background:#fff;padding:6px}
+.qr a{color:inherit;opacity:.8;font-size:13px}
+.fgrid{grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important}
+.fgrid>div:first-child{grid-column:1/-1}
+@media(max-width:600px){.fgrid{grid-template-columns:minmax(0,1fr)!important}.qr{align-items:flex-start;text-align:left}}
+.card.hl{animation:hl 2.4s ease}
+@keyframes hl{0%,60%{box-shadow:0 0 0 4px var(--cobi)}100%{box-shadow:0 0 0 0 transparent}}
+.meta{display:flex;align-items:center;gap:8px}.cl{order:9;margin-left:auto;border:0;background:none;color:var(--mut);cursor:pointer;font-size:13px;padding:2px 4px;border-radius:6px}
+.cl:hover{color:var(--cobi)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:12px;font-weight:600;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-size:16px;font-family:inherit}
 .btn.solid{background:var(--cob);color:#fff}
@@ -109,6 +121,7 @@ h3.sub{font-size:21px;margin:0 0 14px;line-height:1.3}
 .card:hover{box-shadow:0 18px 40px -24px rgba(10,20,60,.35);transform:translateY(-2px)}
 .cover{display:block;width:100%;height:auto;aspect-ratio:16/9}
 .shot{position:relative;display:block;width:100%;padding:0;border:0;background:#0b1020;cursor:zoom-in;aspect-ratio:16/9;overflow:hidden}
+.shot video{display:block;width:100%;height:100%;object-fit:cover;background:#0b1020}
 .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .3s}
 .shot:hover img{transform:scale(1.04)}
 .car{position:relative}
@@ -377,12 +390,14 @@ dialog.lb::backdrop{background:rgba(8,10,20,.9)}
       <a class="mail" href="mailto:nattasitrx@gmail.com">nattasitrx@gmail.com</a>
     </div>
     <div class="btns">
-      <button type="button" class="btn solid" id="copy" data-k="copy">Copy email</button>
+      <a class="btn solid" id="cvdl" href="cv/cv-en.pdf" download data-k="cvdl">Download CV (PDF)</a>
+      <button type="button" class="btn ghost" id="copy" data-k="copy">Copy email</button>
       <a class="btn ghost" href="https://github.com/nattasitrx" target="_blank" rel="noopener">GitHub</a>
       <a class="btn ghost" href="https://www.instagram.com/aomteee/" target="_blank" rel="noopener">Instagram</a>
     </div>
+    <figure class="qr"><img src="img/qr.png" alt="QR code: nattasitrx.github.io" width="132" height="132"><figcaption data-k="qrCap">Scan to open this portfolio</figcaption><a href="img/qr.png" download="nattasitrx-portfolio-qr.png" data-k="qrDl">Save QR</a></figure>
   </div>
-  <p class="small">© 2026 Nattasit Rattanaphanit</p>
+  <p class="small">© 2026 Nattasit Rattanaphanit · <span data-k="anon">This site counts visits anonymously: no names, no cookies.</span></p>
 </div></footer>
 
 <dialog class="lb" id="lb" aria-label="Photos">
@@ -405,7 +420,13 @@ headline:T("Pharmacist who builds tools for better medicine use.","เภสั�
 nowAt:T("Now at Kaohsiung Medical University, Taiwan","ตอนนี้อยู่ที่มหาวิทยาลัยการแพทย์เกาสง ไต้หวัน","目前在台灣高雄醫學大學","現在、台湾・高雄医学大学に在籍"),
 badge1:T("Ban Mi Hospital, Thailand","โรงพยาบาลบ้านหมี่ ประเทศไทย","泰國 Ban Mi 醫院","タイ・バーンミー病院"),
 badge2:T("Pharmacist (Professional Level)","เภสัชกรชำนาญการ","專業級藥師","薬剤師（専門職級）"),
-sHosp:T("hospitals used my web app","โรงพยาบาลใช้เว็บแอปของผม","家醫院使用我的網頁應用","病院が私のWebアプリを利用"),nPlan:T("Plan","แผนพัฒนา","發展計畫","育成計画"),
+sHosp:T("hospitals used my web app","โรงพยาบาลใช้เว็บแอปของผม","家醫院使用我的網頁應用","病院が私のWebアプリを利用"),cvdl:T("Download CV (PDF)","ดาวน์โหลด CV (PDF)","下載履歷（PDF）","履歴書をダウンロード（PDF）"),
+qrCap:T("Scan to open this portfolio","สแกนเพื่อเปิดพอร์ตนี้","掃描開啟此作品集","スキャンしてポートフォリオを開く"),
+qrDl:T("Save QR","บันทึก QR","儲存 QR","QRを保存"),
+lnk:T("Copy link","คัดลอกลิงก์","複製連結","リンクをコピー"),
+lnkOk:T("Link copied","คัดลอกลิงก์แล้ว","已複製連結","リンクをコピーしました"),
+anon:T("This site counts visits anonymously: no names, no cookies.","เว็บนี้นับจำนวนผู้เข้าชมแบบไม่ระบุตัวตน ไม่เก็บชื่อและไม่ใช้คุกกี้","本站以匿名方式統計瀏覽次數，不記錄姓名，也不使用 Cookie。","このサイトは訪問数を匿名で集計しています（氏名・Cookieなし）。"),
+nPlan:T("Plan","แผนพัฒนา","發展計畫","育成計画"),
 planH:T("Development plan","แผนพัฒนาตนเอง","職涯發展計畫","キャリア育成計画"),
 planP:T("As a HiPPS talent of the Office of the Permanent Secretary, Ministry of Public Health, I follow an Experience Accumulation Framework (EAF): a planned rotation through hospital, national and international digital health work.","ในฐานะข้าราชการผู้มีผลสัมฤทธิ์สูง (HiPPS) ของสำนักงานปลัดกระทรวงสาธารณสุข ผมมีกรอบสั่งสมประสบการณ์ (EAF) เป็นการหมุนเวียนงานด้านสุขภาพดิจิทัล ทั้งระดับโรงพยาบาล ระดับประเทศ และต่างประเทศ","作為泰國衛生部常務次長辦公室的高績效潛力人才（HiPPS），我依循「經驗累積架構」（EAF），在醫院、國家與國際層級的數位健康單位輪調歷練。","タイ保健省次官事務局のHiPPS（高業績・高潜在力人材）として、経験蓄積フレームワーク（EAF）に沿い、病院・国・海外のデジタルヘルス分野をローテーションで経験します。"),
 planNote:T("Durations follow the plan as of 27 July 2026 and may be adjusted by the ministry's Talent Unit.","ระยะเวลาตามแผน ณ วันที่ 27 กรกฎาคม 2569 อาจปรับได้ตามความเห็นของคณะกรรมการ (Talent Unit)","各階段時間依2026年7月27日的計畫，可能由衛生部人才小組（Talent Unit）調整。","期間は2026年7月27日時点の計画で、保健省のTalent Unitにより調整される場合があります。"),
@@ -436,13 +457,14 @@ beyondP:T("Board games (I have a room just for them), table tennis, anime and ex
 photosH:T("Photos","รูปภาพ","照片","写真"),
 copy:T("Copy email","คัดลอกอีเมล","複製電子郵件","メールをコピー"),copied:T("Copied","คัดลอกแล้ว","已複製","コピーしました")
 };
+const SLUG={rx:"rx-please",pd:"pharma-detective",ff:"four-floors",hoc:"heart-of-care",rk:"rak-kan",onc:"lung-cancer-assistant",ind:"pharmacy-indicators",inv:"drug-inventory",dis:"banmi-pharmacy-system",mob:"banmi-mobile-app",rxbo:"student-projects",ill:"illustration",book:"book"};const slug=w=>SLUG[w.id]||w.id;
 const CAT={game:"fGame",app:"fApp",design:"fDesign"};
 const WORKS=[
-{id:"rx",cat:"game",y:"2026",link:"https://nattasitrx.github.io/rx-please/",lk:"play",
+{id:"rx",clip:"rx-clip",cat:"game",y:"2026",link:"https://nattasitrx.github.io/rx-please/",lk:"play",
  t:T("Rx, Please!","ร้านยาทันใจ (Rx, Please!)","Rx, Please!（ร้านยาทันใจ）","Rx, Please!（ร้านยาทันใจ）"),
  d:T("A cute, fast-paced pharmacy game in the style of cooking games: serve each customer the right medicine before time runs out. Made to raise public awareness of medicines and to use as teaching material in pharmacy faculties.","เกมร้านยาสไตล์เกมทำอาหาร น่ารักและต้องแข่งกับเวลา ผู้เล่นต้องจ่ายยาให้ลูกค้าแต่ละคนให้ถูกก่อนหมดเวลา ทำขึ้นเพื่อให้คนทั่วไปรู้จักยามากขึ้น และใช้เป็นสื่อการสอนในคณะเภสัชศาสตร์","以料理遊戲風格打造的可愛快節奏藥局遊戲：在時間內把正確的藥交給每位顧客。目的在提升大眾對藥物的認識，並作為藥學系的教學素材。","料理ゲーム風のかわいくテンポの速い薬局ゲーム。時間内にお客さんへ正しい薬を渡します。薬への理解を広め、薬学部の教材として使うことを目指しています。"),
  n:T("In development · Thai version first","กำลังพัฒนา · เปิดตัวภาษาไทยก่อน","開發中・先推出泰文版","開発中・まずタイ語版を公開")},
-{id:"pd",cat:"game",y:"2026",link:"https://nattasitrx.github.io/pharma_detective/",lk:"play",
+{id:"pd",clip:"pd-clip",cat:"game",y:"2026",link:"https://nattasitrx.github.io/pharma_detective/",lk:"play",
  t:T("Pharma Detective","นักสืบเภสัช (Pharma Detective)","Pharma Detective 藥師偵探","Pharma Detective（藥師偵探）"),
  d:T("Mystery cases drawn from home-care pharmacy practice. Students work through each case to solve it, and instructors review their answers on built-in instructor pages.","เกมไขคดีปริศนาจากงานเภสัชกรรมเยี่ยมบ้าน นักศึกษาสืบหาคำตอบในแต่ละเคส และอาจารย์ตรวจคำตอบได้จากหน้าสำหรับผู้สอน","以居家藥事照護為背景的推理遊戲。學生逐一破解案件，教師可在內建的教師頁面檢閱答案。","在宅訪問の薬剤業務を舞台にした謎解きゲーム。学生が各ケースを解き、教員は専用ページで回答を確認できます。"),
  n:T("Played by pharmacy students in class","ใช้เล่นในชั้นเรียนกับนักศึกษาเภสัชศาสตร์","已用於藥學系課堂","薬学生の授業で使用")},
@@ -670,9 +692,10 @@ const yr=y=>typeof y==="object"?L(y):(lang==="th"?String(y).replace(/\d{4}/g,m=>
 const LOC={en:"en-GB",th:"th-TH",zh:"zh-TW",ja:"ja-JP"};
 const dt=d=>{const [y,m]=d.split("-");if(!m)return yr(y);return new Intl.DateTimeFormat(LOC[lang],{year:"numeric",month:"short"}).format(new Date(+y,+m-1,1))};
 const nPhotos=n=>n===1&&lang==="en"?"photo":L(UI.photos);
-const shot=(g,i,label)=>{const it=IMGS[g][i];return `<button type="button" class="shot" data-g="${g}" data-i="${i}" aria-label="${esc(L(UI.view))}: ${esc(label||L(it[1]))}"><img src="img/${it[0]}.jpg" alt="" loading="lazy"></button>`};
+const shot=(g,i,label)=>{const it=IMGS[g][i];return `<button type="button" class="shot" data-g="${g}" data-i="${i}" aria-label="${esc(L(UI.view))}: ${esc(label||L(it[1]))}"><img src="img/${it[0]}.webp" alt="" loading="lazy"></button>`};
 const strip=g=>IMGS[g].map((_,i)=>shot(g,i)).join("");
 const $=id=>document.getElementById(id);
+let STATS_DONE=false;
 function render(){
   document.documentElement.lang={en:"en",th:"th",zh:"zh-Hant",ja:"ja"}[lang];
   document.querySelectorAll("[data-k]").forEach(el=>{const v=UI[el.dataset.k];if(v)el.textContent=L(v)});
@@ -680,12 +703,13 @@ function render(){
   $("name").textContent=lang==="th"?"ภก.ณัฐสิทธิ์ รัตนพาณิชย์":"Nattasit Rattanaphanit";
   $("brandName").textContent=lang==="th"?"ณัฐสิทธิ์ รัตนพาณิชย์":"Nattasit Rattanaphanit";
   const years=new Date().getFullYear()-2017;
-  $("stats").innerHTML=[[years,"sYears"],[WORKS.length,"sWorks"],[140,"sHosp"],[TALK_TOTAL,"sTalks"]].map(([n,k])=>`<div><b>${n}</b><span>${esc(L(UI[k]))}</span></div>`).join("");
+  $("stats").innerHTML=[[years,"sYears"],[WORKS.length,"sWorks"],[140,"sHosp"],[TALK_TOTAL,"sTalks"]].map(([n,k])=>`<div><b data-n="${n}">${STATS_DONE?n:0}</b><span>${esc(L(UI[k]))}</span></div>`).join("");
   $("chips").innerHTML=[["all","fAll"],["game","fGame"],["app","fApp"],["design","fDesign"]].map(([c,k])=>`<button type="button" class="chip" id="f-${c}" data-f="${c}" aria-pressed="${filter===c}">${esc(L(UI[k]))}</button>`).join("");
   $("grid").innerHTML=WORKS.filter(w=>filter==="all"||w.cat===filter).map(w=>{const g=IMGS[w.id];
-    const one=(k,src)=>`<button type="button" class="shot" data-g="${w.id}" data-i="${k}" aria-label="${esc(L(UI.view))}: ${esc(L(g[k][1]))}"><img src="img/${src}.jpg" alt="" loading="lazy"></button>`;
+    const one=(k,src)=>`<button type="button" class="shot" data-g="${w.id}" data-i="${k}" aria-label="${esc(L(UI.view))}: ${esc(L(g[k][1]))}">${k===0&&w.clip?`<video class="clip" src="img/${w.clip}.mp4" poster="img/${src}.webp" muted loop playsinline preload="none" aria-hidden="true"></video>`:`<img src="img/${src}.webp" alt="" loading="lazy">`}</button>`;
     const top=!g?cover(w):g.length<2?one(0,w.cv||g[0][0]).replace("</button>",`<span class="count">1 ${esc(nPhotos(1))}</span></button>`):`<div class="car"><div class="trk">${g.map((it,k)=>one(k,k===0&&w.cv?w.cv:it[0])).join("")}</div><span class="count">1/${g.length}</span><div class="dots">${g.map((_,k)=>`<i${k?"":' class="on"'}></i>`).join("")}</div><button type="button" class="cnav p" data-cn="-1" aria-label="‹">‹</button><button type="button" class="cnav n" data-cn="1" aria-label="›">›</button></div>`;
-    return `<article class="card">${top}<div class="cbody"><div class="meta"><span class="tag t-${w.cat}">${esc(L(UI[CAT[w.cat]]))}${w.y?" · "+esc(yr(w.y)):""}</span></div><h3>${esc(L(w.t))}</h3><p>${esc(L(w.d))}</p><div class="note">${esc(L(w.n))}</div>${w.link?`<div class="go"><a href="${esc(w.link)}" target="_blank" rel="noopener">${esc(L(UI[w.lk]))} →</a></div>`:""}</div></article>`}).join("");
+    return `<article class="card" id="${slug(w)}">${top}<div class="cbody"><div class="meta"><button type="button" class="cl" data-cl="${slug(w)}" aria-label="${esc(L(UI.lnk))}" title="${esc(L(UI.lnk))}">🔗</button><span class="tag t-${w.cat}">${esc(L(UI[CAT[w.cat]]))}${w.y?" · "+esc(yr(w.y)):""}</span></div><h3>${esc(L(w.t))}</h3><p>${esc(L(w.d))}</p><div class="note">${esc(L(w.n))}</div>${w.link?`<div class="go"><a href="${esc(w.link)}" target="_blank" rel="noopener">${esc(L(UI[w.lk]))} →</a></div>`:""}</div></article>`}).join("");
+  $("cvdl").href=`cv/cv-${lang}.pdf`;$("cvdl").setAttribute("download",`Nattasit-Rattanaphanit-CV-${lang}.pdf`);
   $("pmap").innerHTML=pathMap();planHTML();
   $("route").innerHTML=PATH.map((p,i)=>`<li data-ri="${i}">${p.y?`<span class="yr">${esc(yr(p.y))}</span>`:""}<b>${esc(L(p.c))}</b><span>${esc(L(p.d))}</span></li>`).join("");
   $("str").innerHTML=STR.map(s=>`<div><b>${esc(L(s.t))}</b><p>${esc(L(s.d))}</p></div>`).join("");
@@ -707,7 +731,7 @@ $("chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(
 $("copy").addEventListener("click",()=>{const b=$("copy");Promise.resolve().then(()=>navigator.clipboard.writeText("nattasitrx@gmail.com")).then(()=>{b.textContent=L(UI.copied);setTimeout(()=>b.textContent=L(UI.copy),1800)}).catch(()=>{})});
 let gId=null,gI=0;
 const lb=$("lb");
-function show(){const a=IMGS[gId],it=a[gI];$("lbImg").src=`img/${it[0]}.jpg`;$("lbImg").alt=L(it[1]);$("lbCap").textContent=L(it[1]);$("lbN").textContent=a.length>1?`${gI+1} / ${a.length}`:"";$("lbPrev").hidden=$("lbNext").hidden=a.length<2}
+function show(){const a=IMGS[gId],it=a[gI];$("lbImg").src=`img/${it[0]}.webp`;$("lbImg").alt=L(it[1]);$("lbCap").textContent=L(it[1]);$("lbN").textContent=a.length>1?`${gI+1} / ${a.length}`:"";$("lbPrev").hidden=$("lbNext").hidden=a.length<2}
 function openG(id,i){gId=id;gI=i||0;show();try{lb.showModal()}catch(e){lb.setAttribute("open","")}}
 const step=d=>{if(!gId)return;const n=IMGS[gId].length;gI=(gI+d+n)%n;show()};
 document.addEventListener("scroll",e=>{const t=e.target;if(!t.classList||!t.classList.contains("trk"))return;const c=t.parentElement,i=Math.round(t.scrollLeft/t.clientWidth),n=t.children.length;c.querySelectorAll(".dots i").forEach((d,k)=>d.classList.toggle("on",k===i));c.querySelector(".count").textContent=(i+1)+"/"+n},true);
@@ -725,6 +749,43 @@ let saved=null;try{saved=localStorage.getItem("pf-lang")}catch(e){}
 const nav=(navigator.language||"en").toLowerCase();
 lang=saved||(nav.startsWith("th")?"th":nav.startsWith("zh")?"zh":nav.startsWith("ja")?"ja":"en");
 render();
+{const rm=matchMedia("(prefers-reduced-motion: reduce)");let io=null;
+ const watch=()=>{if(!("IntersectionObserver"in window))return;io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!rm.matches){v.play().catch(()=>{})}else v.pause()}),{threshold:.5});document.querySelectorAll("video.clip").forEach(v=>io.observe(v))};
+ watch();new MutationObserver(()=>watch()).observe($("grid"),{childList:true})}
+{const PH_KEY="phc_rkFR2c2yjDTwaPrVCxRVn3D4aCkxwxJ37TjdZmG8a5WW";let on=false;const sent=new Set();
+ window.pfA=(ev,props)=>{if(!on)return;try{posthog.capture("portfolio_"+ev,Object.assign({lang,app:"portfolio"},props||{}))}catch(e){}};
+ if(location.hostname==="nattasitrx.github.io"&&navigator.doNotTrack!=="1"&&!window.doNotTrack){try{
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init(PH_KEY,{api_host:"https://us.i.posthog.com",persistence:"localStorage",person_profiles:"identified_only",autocapture:false,capture_pageview:false,capture_pageleave:false,disable_session_recording:true,disable_surveys:true,advanced_disable_flags:true,enable_heatmaps:false,capture_exceptions:false,capture_dead_clicks:false});
+  on=true}catch(e){}}
+ let ref="";try{ref=document.referrer?new URL(document.referrer).hostname:""}catch(e){}
+ pfA("view",{ref:ref||"direct",hash:location.hash.slice(1)||null,narrow:innerWidth<700});
+ const secs=["work","about","exp","plan","talks","contact"].map(id=>document.getElementById(id)).filter(Boolean);
+ if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!sent.has(e.target.id)){sent.add(e.target.id);pfA("section",{section:e.target.id})}}),{threshold:.25});secs.forEach(s=>io.observe(s))}
+ document.addEventListener("click",e=>{const t=e.target;
+  const g=t.closest("[data-g]");if(g){pfA("photos",{work:g.dataset.g,i:+g.dataset.i||0});return}
+  const a=t.closest("a");if(a){const h=a.getAttribute("href")||"";const card=a.closest(".card");
+   if(a.id==="cvdl")pfA("cv_download",{});
+   else if(card)pfA("work_link",{work:card.id,url:h});
+   else if(/github\.com|instagram\.com|mailto:/.test(h))pfA("contact",{kind:h.startsWith("mailto")?"email":h.includes("github")?"github":"instagram"});
+   return}
+  if(t.closest("#copy"))pfA("contact",{kind:"email_copy"});
+  const lb=t.closest(".langs button");if(lb)pfA("lang",{to:lb.dataset.lang});
+  const cl=t.closest("[data-cl]");if(cl)pfA("copy_link",{work:cl.dataset.cl})},true)}
+window.__pf=()=>({T,UI,L,esc,yr,lang,WORKS,TL,EDU,AWD,PUB,PRES,TALKS,TALK_TOTAL,TOOLS,EAF});
+{const toast=document.createElement("div");toast.className="toast";toast.setAttribute("role","status");document.body.appendChild(toast);
+ window.rzToast=t=>{toast.textContent=t;toast.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove("show"),1800)};
+ document.addEventListener("click",e=>{const b=e.target.closest("[data-cl]");if(!b)return;const u=location.origin+location.pathname+"#"+b.dataset.cl;
+  const ok=()=>rzToast(L(UI.lnkOk));Promise.resolve().then(()=>navigator.clipboard.writeText(u)).then(ok).catch(()=>{prompt(L(UI.lnk),u)});history.replaceState(null,"","#"+b.dataset.cl)});
+ const goHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h||!Object.values(SLUG).includes(h)&&!WORKS.some(w=>w.id===h))return;
+  if(!document.getElementById(h)){filter="all";render()}const el=document.getElementById(h);if(!el)return;
+  setTimeout(()=>{el.scrollIntoView({block:"center"});el.classList.remove("hl");void el.offsetWidth;el.classList.add("hl")},60)};
+ addEventListener("hashchange",goHash);if(location.hash)setTimeout(goHash,300);
+ const st=$("stats"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const run=()=>{if(STATS_DONE)return;STATS_DONE=true;const bs=[...st.querySelectorAll("b[data-n]")];if(rm){bs.forEach(b=>b.textContent=b.dataset.n);return}
+  const t0=performance.now(),D=1300;const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);bs.forEach(b=>b.textContent=Math.round(+b.dataset.n*e));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+ if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){run();io.disconnect()}},{threshold:.4});io.observe(st)}else run();
+ setTimeout(()=>{if(!STATS_DONE&&st.getBoundingClientRect().top<innerHeight)run()},1500)}
 {const tt=$("totop"),ls=[...document.querySelectorAll(".links a")],secs=ls.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
 tt.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
 let tk=0;const upd=()=>{tk=0;tt.classList.toggle("show",scrollY>innerHeight*.8);let cur=-1;secs.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight*.35)cur=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs.length-1;ls.forEach((a,i)=>{const on=i===cur;if(on!==a.classList.contains("on")){a.classList.toggle("on",on);if(on&&a.parentElement.scrollWidth>a.parentElement.clientWidth){const L=a.parentElement;L.scrollTo({left:a.offsetLeft-(L.clientWidth-a.offsetWidth)/2})}}})};
