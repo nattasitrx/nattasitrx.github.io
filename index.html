@@ -83,6 +83,9 @@ html[lang=th] h1{line-height:1.25;letter-spacing:0;font-size:clamp(36px,4.8vw,60
 @keyframes hl{0%,60%{box-shadow:0 0 0 4px var(--cobi)}100%{box-shadow:0 0 0 0 transparent}}
 .meta{display:flex;align-items:center;gap:8px}.cl{order:9;margin-left:auto;border:0;background:none;color:var(--mut);cursor:pointer;font-size:13px;padding:2px 4px;border-radius:6px}
 .cl:hover{color:var(--cobi)}
+ .nw{white-space:nowrap}
+h1 .hl1,h1 .hl2{display:block;white-space:nowrap}
+:lang(ja) h1,:lang(ja) h2,:lang(ja) h3,:lang(ja) p,:lang(ja) li{word-break:auto-phrase}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -688,6 +691,11 @@ if(!AT_KMU){
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let lang="en",filter="all";
+const TH_KEEP=["ความคลาดเคลื่อน","สมเหตุสมผล","สมเหตุผล","อันตรกิริยา","อินโฟกราฟิก","เครื่องมือ","แชทบอท","ผู้เข้าชม","ผู้ป่วย","โรงพยาบาล","ปริญญาตรี","วาร์ฟาริน","ออกแบบ","เว็บแอป","มือถือ","อนิเมะ","นาโกย่า","พรประภา","นัทที","เกาสง","เอไอ"];
+const TH_RE=new RegExp("("+TH_KEEP.join("|")+"|\\d+[–-]\\d+)","g");
+function thWrap(root){if(lang!=="th")return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest("script,style,svg,textarea,.nw,title"))return 2;TH_RE.lastIndex=0;return TH_RE.test(n.nodeValue)?1:2}});
+ const ns=[];while(w.nextNode())ns.push(w.currentNode);
+ ns.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split(TH_RE).forEach((part,k)=>{if(!part)return;if(k%2){const sp=document.createElement("span");sp.className="nw";sp.textContent=part;f.appendChild(sp)}else f.appendChild(document.createTextNode(part))});n.replaceWith(f)})}
 const L=o=>typeof o==="string"?o:(o[lang]||o.en);
 const yr=y=>typeof y==="object"?L(y):(lang==="th"?String(y).replace(/\d{4}/g,m=>+m+543):y);
 const LOC={en:"en-GB",th:"th-TH",zh:"zh-TW",ja:"ja-JP"};
@@ -697,6 +705,8 @@ const shot=(g,i,label)=>{const it=IMGS[g][i];return `<button type="button" class
 const strip=g=>IMGS[g].map((_,i)=>shot(g,i)).join("");
 const $=id=>document.getElementById(id);
 let STATS_DONE=false;
+function fitH1(){const h=document.querySelector("h1[data-k=headline]");if(!h||!h.querySelector(".hl1"))return;h.style.fontSize="";let fs=parseFloat(getComputedStyle(h).fontSize);let n=0;while(h.scrollWidth>h.clientWidth+1&&fs>24&&n++<40){fs-=1;h.style.fontSize=fs+"px"}}
+addEventListener("resize",()=>{clearTimeout(fitH1._t);fitH1._t=setTimeout(fitH1,120)});document.fonts&&document.fonts.ready.then(fitH1);
 function render(){
   document.documentElement.lang={en:"en",th:"th",zh:"zh-Hant",ja:"ja"}[lang];
   document.querySelectorAll("[data-k]").forEach(el=>{const v=UI[el.dataset.k];if(v)el.textContent=L(v)});
@@ -710,6 +720,7 @@ function render(){
     const one=(k,src)=>`<button type="button" class="shot" data-g="${w.id}" data-i="${k}" aria-label="${esc(L(UI.view))}: ${esc(L(g[k][1]))}">${k===0&&w.clip?`<video class="clip" src="img/${w.clip}.mp4" poster="img/${src}.webp" muted loop playsinline preload="none" aria-hidden="true"></video>`:`<img src="img/${src}.webp" alt="" loading="lazy">`}</button>`;
     const top=!g?cover(w):g.length<2?one(0,w.cv||g[0][0]).replace("</button>",`<span class="count">1 ${esc(nPhotos(1))}</span></button>`):`<div class="car"><div class="trk">${g.map((it,k)=>one(k,k===0&&w.cv?w.cv:it[0])).join("")}</div><span class="count">1/${g.length}</span><div class="dots">${g.map((_,k)=>`<i${k?"":' class="on"'}></i>`).join("")}</div><button type="button" class="cnav p" data-cn="-1" aria-label="‹">‹</button><button type="button" class="cnav n" data-cn="1" aria-label="›">›</button></div>`;
     return `<article class="card" id="${slug(w)}">${top}<div class="cbody"><div class="meta"><button type="button" class="cl" data-cl="${slug(w)}" aria-label="${esc(L(UI.lnk))}" title="${esc(L(UI.lnk))}">🔗</button><span class="tag t-${w.cat}">${esc(L(UI[CAT[w.cat]]))}${w.y?" · "+esc(yr(w.y)):""}</span></div><h3>${esc(L(w.t))}</h3><p>${esc(L(w.d))}</p><div class="note">${esc(L(w.n))}</div>${w.link?`<div class="go"><a href="${esc(w.link)}" target="_blank" rel="noopener">${esc(L(UI[w.lk]))} →</a></div>`:""}</div></article>`}).join("");
+  {const h=document.querySelector("h1[data-k=headline]");h.style.fontSize="";if(lang==="th"){h.innerHTML='<span class="hl1">เภสัชกรที่สร้างเครื่องมือ</span><span class="hl2">เพื่อการใช้ยาที่ดีขึ้น</span>';fitH1()}}
   ["cvdl","cvtop"].forEach(id=>{$(id).href=`cv/cv-${lang}.pdf`;$(id).setAttribute("download",`Nattasit-Rattanaphanit-CV-${lang}.pdf`)});
   $("pmap").innerHTML=pathMap();planHTML();
   $("route").innerHTML=PATH.map((p,i)=>`<li data-ri="${i}">${p.y?`<span class="yr">${esc(yr(p.y))}</span>`:""}<b>${esc(L(p.c))}</b><span>${esc(L(p.d))}</span></li>`).join("");
@@ -726,9 +737,9 @@ function render(){
   $("moreSum").textContent=`${L(UI.more)} (${OLDER.length})`;
   $("pub").innerHTML=`${esc(L(PUB))} <a href="https://he02.tci-thaijo.org/index.php/TJHP/article/view/272224" target="_blank" rel="noopener">${esc(L(UI.read))} →</a>`;
 }
-function setLang(l){lang=l;try{localStorage.setItem("pf-lang",l)}catch(e){}render()}
+function setLang(l){lang=l;try{localStorage.setItem("pf-lang",l)}catch(e){}render();thWrap(document.body)}
 document.querySelector(".langs").addEventListener("click",e=>{const b=e.target.closest("button[data-lang]");if(b)setLang(b.dataset.lang)});
-$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){filter=b.dataset.f;render()}});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){filter=b.dataset.f;render();thWrap($("grid"))}});
 $("copy").addEventListener("click",()=>{const b=$("copy");Promise.resolve().then(()=>navigator.clipboard.writeText("nattasitrx@gmail.com")).then(()=>{b.textContent=L(UI.copied);setTimeout(()=>b.textContent=L(UI.copy),1800)}).catch(()=>{})});
 let gId=null,gI=0;
 const lb=$("lb");
@@ -749,7 +760,7 @@ let x0=null;$("lbImg").addEventListener("pointerdown",e=>{x0=e.clientX});$("lbIm
 let saved=null;try{saved=localStorage.getItem("pf-lang")}catch(e){}
 const nav=(navigator.language||"en").toLowerCase();
 lang=saved||(nav.startsWith("th")?"th":nav.startsWith("zh")?"zh":nav.startsWith("ja")?"ja":"en");
-render();
+render();thWrap(document.body);
 {const rm=matchMedia("(prefers-reduced-motion: reduce)");let io=null;
  const watch=()=>{if(!("IntersectionObserver"in window))return;io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!rm.matches){v.play().catch(()=>{})}else v.pause()}),{threshold:.5});document.querySelectorAll("video.clip").forEach(v=>io.observe(v))};
  watch();new MutationObserver(()=>watch()).observe($("grid"),{childList:true})}
@@ -773,13 +784,13 @@ render();
   if(t.closest("#copy"))pfA("contact",{kind:"email_copy"});
   const lb=t.closest(".langs button");if(lb)pfA("lang",{to:lb.dataset.lang});
   const cl=t.closest("[data-cl]");if(cl)pfA("copy_link",{work:cl.dataset.cl})},true)}
-window.__pf=()=>({T,UI,L,esc,yr,lang,WORKS,TL,EDU,AWD,PUB,PRES,TALKS,TALK_TOTAL,TOOLS,EAF});
+window.__pf=()=>({thWrap,T,UI,L,esc,yr,lang,WORKS,TL,EDU,AWD,PUB,PRES,TALKS,TALK_TOTAL,TOOLS,EAF});
 {const toast=document.createElement("div");toast.className="toast";toast.setAttribute("role","status");document.body.appendChild(toast);
  window.rzToast=t=>{toast.textContent=t;toast.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove("show"),1800)};
  document.addEventListener("click",e=>{const b=e.target.closest("[data-cl]");if(!b)return;const u=location.origin+location.pathname+"#"+b.dataset.cl;
   const ok=()=>rzToast(L(UI.lnkOk));Promise.resolve().then(()=>navigator.clipboard.writeText(u)).then(ok).catch(()=>{prompt(L(UI.lnk),u)});history.replaceState(null,"","#"+b.dataset.cl)});
  const goHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h||!Object.values(SLUG).includes(h)&&!WORKS.some(w=>w.id===h))return;
-  if(!document.getElementById(h)){filter="all";render()}const el=document.getElementById(h);if(!el)return;
+  if(!document.getElementById(h)){filter="all";render();thWrap(document.body)}const el=document.getElementById(h);if(!el)return;
   setTimeout(()=>{el.scrollIntoView({block:"center"});el.classList.remove("hl");void el.offsetWidth;el.classList.add("hl")},60)};
  addEventListener("hashchange",goHash);if(location.hash)setTimeout(goHash,300);
  const st=$("stats"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
