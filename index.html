@@ -111,6 +111,17 @@ h3.sub{font-size:21px;margin:0 0 14px;line-height:1.3}
 .shot{position:relative;display:block;width:100%;padding:0;border:0;background:#0b1020;cursor:zoom-in;aspect-ratio:16/9;overflow:hidden}
 .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .3s}
 .shot:hover img{transform:scale(1.04)}
+.car{position:relative}
+.car .trk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.car .trk::-webkit-scrollbar{display:none}
+.car .shot{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.car .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.car .dots i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.15);transition:width .2s,background .2s}
+.car .dots i.on{width:18px;background:#fff}
+.car .cnav{position:absolute;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:20px;line-height:1;cursor:pointer;opacity:0;transition:opacity .2s}
+.car .cnav.p{left:10px}.car .cnav.n{right:10px}
+.car:hover .cnav,.car .cnav:focus-visible{opacity:1}
+@media(hover:none){.car .cnav{display:none}}
 .shot:focus-visible{outline:3px solid var(--cor);outline-offset:-3px}
 .count{position:absolute;right:10px;bottom:10px;background:rgba(10,14,30,.8);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
 .cbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -672,7 +683,8 @@ function render(){
   $("stats").innerHTML=[[years,"sYears"],[WORKS.length,"sWorks"],[140,"sHosp"],[TALK_TOTAL,"sTalks"]].map(([n,k])=>`<div><b>${n}</b><span>${esc(L(UI[k]))}</span></div>`).join("");
   $("chips").innerHTML=[["all","fAll"],["game","fGame"],["app","fApp"],["design","fDesign"]].map(([c,k])=>`<button type="button" class="chip" id="f-${c}" data-f="${c}" aria-pressed="${filter===c}">${esc(L(UI[k]))}</button>`).join("");
   $("grid").innerHTML=WORKS.filter(w=>filter==="all"||w.cat===filter).map(w=>{const g=IMGS[w.id];
-    const top=g?`<button type="button" class="shot" data-g="${w.id}" data-i="0" aria-label="${esc(L(UI.view))}: ${esc(L(w.t))}"><img src="img/${w.cv||g[0][0]}.jpg" alt="" loading="lazy"><span class="count">${g.length} ${esc(nPhotos(g.length))}</span></button>`:cover(w);
+    const one=(k,src)=>`<button type="button" class="shot" data-g="${w.id}" data-i="${k}" aria-label="${esc(L(UI.view))}: ${esc(L(g[k][1]))}"><img src="img/${src}.jpg" alt="" loading="lazy"></button>`;
+    const top=!g?cover(w):g.length<2?one(0,w.cv||g[0][0]).replace("</button>",`<span class="count">1 ${esc(nPhotos(1))}</span></button>`):`<div class="car"><div class="trk">${g.map((it,k)=>one(k,k===0&&w.cv?w.cv:it[0])).join("")}</div><span class="count">1/${g.length}</span><div class="dots">${g.map((_,k)=>`<i${k?"":' class="on"'}></i>`).join("")}</div><button type="button" class="cnav p" data-cn="-1" aria-label="‹">‹</button><button type="button" class="cnav n" data-cn="1" aria-label="›">›</button></div>`;
     return `<article class="card">${top}<div class="cbody"><div class="meta"><span class="tag t-${w.cat}">${esc(L(UI[CAT[w.cat]]))}${w.y?" · "+esc(yr(w.y)):""}</span></div><h3>${esc(L(w.t))}</h3><p>${esc(L(w.d))}</p><div class="note">${esc(L(w.n))}</div>${w.link?`<div class="go"><a href="${esc(w.link)}" target="_blank" rel="noopener">${esc(L(UI[w.lk]))} →</a></div>`:""}</div></article>`}).join("");
   $("pmap").innerHTML=pathMap();planHTML();
   $("route").innerHTML=PATH.map((p,i)=>`<li data-ri="${i}">${p.y?`<span class="yr">${esc(yr(p.y))}</span>`:""}<b>${esc(L(p.c))}</b><span>${esc(L(p.d))}</span></li>`).join("");
@@ -698,6 +710,8 @@ const lb=$("lb");
 function show(){const a=IMGS[gId],it=a[gI];$("lbImg").src=`img/${it[0]}.jpg`;$("lbImg").alt=L(it[1]);$("lbCap").textContent=L(it[1]);$("lbN").textContent=a.length>1?`${gI+1} / ${a.length}`:"";$("lbPrev").hidden=$("lbNext").hidden=a.length<2}
 function openG(id,i){gId=id;gI=i||0;show();try{lb.showModal()}catch(e){lb.setAttribute("open","")}}
 const step=d=>{if(!gId)return;const n=IMGS[gId].length;gI=(gI+d+n)%n;show()};
+document.addEventListener("scroll",e=>{const t=e.target;if(!t.classList||!t.classList.contains("trk"))return;const c=t.parentElement,i=Math.round(t.scrollLeft/t.clientWidth),n=t.children.length;c.querySelectorAll(".dots i").forEach((d,k)=>d.classList.toggle("on",k===i));c.querySelector(".count").textContent=(i+1)+"/"+n},true);
+document.addEventListener("click",e=>{const cn=e.target.closest("[data-cn]");if(cn){const t=cn.parentElement.querySelector(".trk");t.scrollBy({left:t.clientWidth*(+cn.dataset.cn),behavior:"smooth"});return}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b)openG(b.dataset.g,+b.dataset.i||0)});
 {const pm=$("pmap"),rt=$("route"),pick=e=>{const t=e.target.closest("[data-pi],[data-ri]");return t?+(t.dataset.pi??t.dataset.ri):-1};
 pm.addEventListener("pointerover",e=>{const i=pick(e);if(i>=0)pathHL(i)});pm.addEventListener("pointerleave",()=>pathHL(-1));pm.addEventListener("click",e=>{const i=pick(e);if(i>=0)pathHL(i)});
