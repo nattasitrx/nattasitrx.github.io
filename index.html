@@ -702,7 +702,7 @@ function render(){
   document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
   $("name").textContent=lang==="th"?"ภก.ณัฐสิทธิ์ รัตนพาณิชย์":"Nattasit Rattanaphanit";
   $("brandName").textContent=lang==="th"?"ณัฐสิทธิ์ รัตนพาณิชย์":"Nattasit Rattanaphanit";
-  const years=new Date().getFullYear()-2017;
+  const years=(d=>d.getFullYear()-2017-((d.getMonth()<4||(d.getMonth()===4&&d.getDate()<18))?1:0))(new Date());
   $("stats").innerHTML=[[years,"sYears"],[WORKS.length,"sWorks"],[140,"sHosp"],[TALK_TOTAL,"sTalks"]].map(([n,k])=>`<div><b data-n="${n}">${STATS_DONE?n:0}</b><span>${esc(L(UI[k]))}</span></div>`).join("");
   $("chips").innerHTML=[["all","fAll"],["game","fGame"],["app","fApp"],["design","fDesign"]].map(([c,k])=>`<button type="button" class="chip" id="f-${c}" data-f="${c}" aria-pressed="${filter===c}">${esc(L(UI[k]))}</button>`).join("");
   $("grid").innerHTML=WORKS.filter(w=>filter==="all"||w.cat===filter).map(w=>{const g=IMGS[w.id];
