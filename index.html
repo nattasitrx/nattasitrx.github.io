@@ -86,6 +86,10 @@ html[lang=th] h1{line-height:1.25;letter-spacing:0;font-size:clamp(36px,4.8vw,60
  .nw{white-space:nowrap}
 h1 .hl1,h1 .hl2{display:block;white-space:nowrap}
 :lang(ja) h1,:lang(ja) h2,:lang(ja) h3,:lang(ja) p,:lang(ja) li{word-break:auto-phrase}
+.mbtn{display:flex;align-items:center;gap:6px;margin-top:6px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--cobi);font:600 13px inherit;cursor:pointer;width:max-content}
+.mbtn:hover{border-color:var(--cobi)}
+.lbfig video,.lbfig iframe{display:block;max-width:100%;max-height:78vh;margin:auto;background:#000;border:0}
+.lbfig iframe{width:min(92vw,1100px);aspect-ratio:16/9;height:auto}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -405,7 +409,7 @@ dialog.lb::backdrop{background:rgba(8,10,20,.9)}
 </div></footer>
 
 <dialog class="lb" id="lb" aria-label="Photos">
-  <figure class="lbfig"><img id="lbImg" alt=""></figure>
+  <figure class="lbfig"><img id="lbImg" alt=""><video id="lbVid" controls playsinline preload="metadata" hidden></video><iframe id="lbYt" hidden allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video"></iframe></figure>
   <div class="lbbar">
     <button type="button" class="lbbtn" id="lbPrev" aria-label="Previous">‹</button>
     <div class="lbcap" id="lbCap"></div>
@@ -430,6 +434,7 @@ qrDl:T("Save QR","บันทึก QR","儲存 QR","QRを保存"),
 lnk:T("Copy link","คัดลอกลิงก์","複製連結","リンクをコピー"),
 lnkOk:T("Link copied","คัดลอกลิงก์แล้ว","已複製連結","リンクをコピーしました"),
 anon:T("This site counts visits anonymously: no names, no cookies.","เว็บนี้นับจำนวนผู้เข้าชมแบบไม่ระบุตัวตน ไม่เก็บชื่อและไม่ใช้คุกกี้","本站以匿名方式統計瀏覽次數，不記錄姓名，也不使用 Cookie。","このサイトは訪問数を匿名で集計しています（氏名・Cookieなし）。"),
+media:T("Photos","ดูรูป","照片","写真"),mediaV:T("Photos & video","รูปและวิดีโอ","照片與影片","写真・動画"),
 nPlan:T("Plan","แผนพัฒนา","發展計畫","育成計画"),
 planH:T("Development plan","แผนพัฒนาตนเอง","職涯發展計畫","キャリア育成計画"),
 planP:T("As a HiPPS talent of the Office of the Permanent Secretary, Ministry of Public Health, I follow an Experience Accumulation Framework (EAF): a planned rotation through hospital, national and international digital health work.","ในฐานะข้าราชการผู้มีผลสัมฤทธิ์สูง (HiPPS) ของสำนักงานปลัดกระทรวงสาธารณสุข ผมมีกรอบสั่งสมประสบการณ์ (EAF) เป็นการหมุนเวียนงานด้านสุขภาพดิจิทัล ทั้งระดับโรงพยาบาล ระดับประเทศ และต่างประเทศ","作為泰國衛生部常務次長辦公室的高績效潛力人才（HiPPS），我依循「經驗累積架構」（EAF），在醫院、國家與國際層級的數位健康單位輪調歷練。","タイ保健省次官事務局のHiPPS（高業績・高潜在力人材）として、経験蓄積フレームワーク（EAF）に沿い、病院・国・海外のデジタルヘルス分野をローテーションで経験します。"),
@@ -530,6 +535,10 @@ ill:[["scarf",T("Commemorative scarf designed for the 60th anniversary of the Fa
 book:[["book-1",T("The asthma storybook","หนังสือนิทานโรคหืด","氣喘繪本","ぜんそく絵本")]],
 team:[["team",T("The pharmacy team at Ban Mi Hospital","ทีมเภสัชกรรม โรงพยาบาลบ้านหมี่","Ban Mi 醫院藥劑部團隊","バーンミー病院 薬剤部のチーム")]],
 talks:[["talk-1",T("A guest lecture on AI and medication systems","บรรยายเรื่อง AI และระบบยา","AI與用藥系統講座","AIと薬物管理システムの講義")],["talk-2",T("With pharmacy students at Ban Mi Hospital","กับนักศึกษาเภสัชศาสตร์ที่โรงพยาบาลบ้านหมี่","與藥學系實習生在 Ban Mi 醫院","バーンミー病院で薬学生と")]],
+jenesys:[["jenesys-1",T("JENESYS 2023 ASEAN–Japan Students Conference, Tokyo","JENESYS 2023 ASEAN–Japan Students Conference กรุงโตเกียว","JENESYS 2023 東協—日本學生會議（東京）","JENESYS 2023 日ASEAN学生会議（東京）")],["jenesys-2",T("ASEAN–Japan 50th Year Tokyo Tower lighting ceremony","พิธีจุดไฟโตเกียวทาวเวอร์ ครบรอบ 50 ปีอาเซียน–ญี่ปุ่น","東協—日本50週年東京鐵塔點燈儀式","日ASEAN50周年 東京タワー点灯式")]],
+nha:[["design-award",T("Graphic design contest, National Health Assembly: first runner-up","รองชนะเลิศอันดับ 1 ประกวดออกแบบกราฟิก สมัชชาสุขภาพแห่งชาติ","國家健康大會圖像設計比賽 亞軍","国民保健総会 グラフィックデザインコンテスト 準優勝")]],
+dden:[["award-2022",T("Outstanding Young Pharmacist 2022, Association of Hospital Pharmacy (Thailand)","เภสัชกรดีเด่นรุ่นเยาว์ ประจำปี 2565 สมาคมเภสัชกรโรงพยาบาลแห่งประเทศไทย","2022 傑出青年藥師，泰國醫院藥師協會","2022年 優秀若手薬剤師（タイ病院薬剤師協会）")]],
+hipps:[["hipps-1",T("HiPPS orientation and networking, 26 August 2026, Nonthaburi","ปฐมนิเทศและสร้างเครือข่าย HiPPS 26 สิงหาคม 2569 นนทบุรี","HiPPS 新進人員始業與交流活動，2026年8月26日，暖武里","HiPPS オリエンテーションと交流会（2026年8月26日、ノンタブリー）")],["hipps-2",T("Speaking at the HiPPS orientation","พูดในกิจกรรมปฐมนิเทศ HiPPS","於 HiPPS 始業活動中發言","HiPPS オリエンテーションで発言")],["hipps-3",T("HiPPS orientation: “Formula H, Pit Crew Notice”","ปฐมนิเทศ HiPPS: “Formula H, Pit Crew Notice”","HiPPS 始業活動：「Formula H, Pit Crew Notice」","HiPPS オリエンテーション「Formula H, Pit Crew Notice」")]],
 awards:[["hipps-1",T("HiPPS orientation and networking, 26 August 2026, Nonthaburi","ปฐมนิเทศและสร้างเครือข่าย HiPPS 26 สิงหาคม 2569 นนทบุรี","HiPPS 新進人員始業與交流活動，2026年8月26日，暖武里","HiPPS オリエンテーションと交流会（2026年8月26日、ノンタブリー）")],["hipps-2",T("Speaking at the HiPPS orientation","พูดในกิจกรรมปฐมนิเทศ HiPPS","於 HiPPS 始業活動中發言","HiPPS オリエンテーションで発言")],["hipps-3",T("HiPPS orientation: “Formula H, Pit Crew Notice”","ปฐมนิเทศ HiPPS: “Formula H, Pit Crew Notice”","HiPPS 始業活動：「Formula H, Pit Crew Notice」","HiPPS オリエンテーション「Formula H, Pit Crew Notice」")],["award-2022",T("Outstanding Young Pharmacist 2022, Association of Hospital Pharmacy (Thailand)","เภสัชกรดีเด่นรุ่นเยาว์ ประจำปี 2565 สมาคมเภสัชกรโรงพยาบาลแห่งประเทศไทย","2022 傑出青年藥師，泰國醫院藥師協會","2022年 優秀若手薬剤師（タイ病院薬剤師協会）")],["jenesys-1",T("JENESYS 2023 ASEAN–Japan Students Conference, Tokyo","JENESYS 2023 ASEAN–Japan Students Conference กรุงโตเกียว","JENESYS 2023 東協—日本學生會議（東京）","JENESYS 2023 日ASEAN学生会議（東京）")],["jenesys-2",T("ASEAN–Japan 50th Year Tokyo Tower lighting ceremony","พิธีจุดไฟโตเกียวทาวเวอร์ ครบรอบ 50 ปีอาเซียน–ญี่ปุ่น","東協—日本50週年東京鐵塔點燈儀式","日ASEAN50周年 東京タワー点灯式")]],
 hobby:[["boardgames",T("My board game room","ห้องบอร์ดเกมของผม","我的桌遊室","ボードゲーム部屋")]],
 ff:[["ff-1",T("Title screen","หน้าเริ่มเกม","遊戲標題畫面","タイトル画面")],["ff-2",T("Day 1 begins with Dam, the old dog, waiting with his leash","วันแรกเริ่มที่เจ้าดำ หมาแก่ที่คาบสายจูงมารอ","第一天：老狗小黑叼著牽繩等著","1日目：リードをくわえて待つ老犬")],["ff-3",T("Press and hold to get up: every small effort is felt","กดค้างเพื่อลุก ให้รู้สึกถึงทุกแรงที่ต้องใช้","長按才能起身，感受每一分力氣","長押しで立ち上がる：小さな動作の重さを体感")]],
@@ -618,7 +627,7 @@ const TL=[
 {y:"2025",now:1,t:T("Working group, Pharmacy IT and Consumer Protection","คณะทำงานเทคโนโลยีสารสนเทศเภสัชกรรมและคุ้มครองผู้บริโภค","藥事資訊科技與消費者保護工作小組","薬剤IT・消費者保護ワーキンググループ"),o:T("Health Region 4, Thailand","เขตสุขภาพที่ 4","泰國第4衛生區","タイ第4保健区")},
 {y:"2020",now:1,t:T("Assistant secretary and committee member, AMR health service subcommittee","ผู้ช่วยเลขานุการและกรรมการ คณะอนุกรรมการพัฒนาระบบบริการสุขภาพ สาขาการจัดการเชื้อดื้อยาต้านจุลชีพ (AMR)","抗微生物藥物抗藥性（AMR）醫療服務發展小組 助理秘書暨委員","薬剤耐性（AMR）医療サービス小委員会 書記補佐・委員"),o:T("Lopburi Province","จังหวัดลพบุรี","泰國華富里府","タイ・ロッブリー県")},
 {y:"2019",now:1,t:T("Committee member, hospital information system development team","กรรมการ ทีมพัฒนาระบบสารสนเทศโรงพยาบาล","醫院資訊系統發展小組 委員","病院情報システム開発チーム 委員"),o:T("Ban Mi Hospital","โรงพยาบาลบ้านหมี่","Ban Mi 醫院","バーンミー病院")},
-{y:"2017",now:1,t:T("Pharmacist (Professional Level), outpatient pharmaceutical care","เภสัชกรชำนาญการ งานบริบาลเภสัชกรรมผู้ป่วยนอก","專業級藥師・門診藥事照護","薬剤師（専門職級）・外来薬学的ケア"),o:T("Ban Mi Hospital, Lopburi, Thailand","โรงพยาบาลบ้านหมี่ จังหวัดลพบุรี","泰國華富里府 Ban Mi 醫院","タイ・ロッブリー県 バーンミー病院"),
+{g:"team",y:"2017",now:1,t:T("Pharmacist (Professional Level), outpatient pharmaceutical care","เภสัชกรชำนาญการ งานบริบาลเภสัชกรรมผู้ป่วยนอก","專業級藥師・門診藥事照護","薬剤師（専門職級）・外来薬学的ケア"),o:T("Ban Mi Hospital, Lopburi, Thailand","โรงพยาบาลบ้านหมี่ จังหวัดลพบุรี","泰國華富里府 Ban Mi 醫院","タイ・ロッブリー県 バーンミー病院"),
  a:T("Also: RDU-AMR service plan committee; preceptor for pharmacy students","และ: กรรมการ service plan RDU-AMR · อาจารย์ประจำแหล่งฝึกนักศึกษาเภสัชศาสตร์","另任：RDU-AMR 服務計畫委員、藥學系學生實習指導藥師","兼務：RDU-AMRサービスプラン委員、薬学生の実習指導薬剤師")}
 ];
 const EDU=[
@@ -626,10 +635,10 @@ const EDU=[
 {y:"2016",t:T("B.Pharm, second-class honours, Chiang Mai University","เภสัชศาสตรบัณฑิต (เกียรตินิยมอันดับ 2) มหาวิทยาลัยเชียงใหม่","藥學學士（二等榮譽），清邁大學","チェンマイ大学 薬学士（第二級優等）")}
 ];
 const AWD=[
-{y:"2026",t:T("Selected for the High Performance and Potential System (HiPPS), cohort 22, fiscal year 2027, Office of the Permanent Secretary, Ministry of Public Health","ได้รับคัดเลือกเข้าสู่ระบบข้าราชการผู้มีผลสัมฤทธิ์สูง (HiPPS) รุ่นที่ 22 ประจำปีงบประมาณ 2570 สำนักงานปลัดกระทรวงสาธารณสุข","獲選泰國衛生部常務次長辦公室高績效人才制度（HiPPS）第22期（2027會計年度）","タイ保健省次官事務所のハイパフォーマンス人材制度（HiPPS）第22期（2027会計年度）に選抜")},
-{y:"2023",t:T("Thai youth delegate, JENESYS 2023 exchange for the 50th year of ASEAN–Japan friendship, Tokyo","ตัวแทนเยาวชนไทย โครงการ JENESYS 2023 ครบรอบ 50 ปีมิตรภาพอาเซียน–ญี่ปุ่น ณ กรุงโตเกียว","泰國青年代表，JENESYS 2023 東協—日本友好合作50週年交流計畫（東京）","JENESYS 2023（日ASEAN友好協力50周年）タイ青年代表として東京で交流")},
-{y:"2022",t:T("Outstanding Young Pharmacist, Association of Hospital Pharmacy (Thailand)","เภสัชกรดีเด่นรุ่นเยาว์ สมาคมเภสัชกรโรงพยาบาลแห่งประเทศไทย","傑出青年藥師獎，泰國醫院藥師協會","優秀若手薬剤師賞（タイ病院薬剤師協会）")},
-{y:"2022",t:T("First runner-up, infographic design contest, National Health Assembly","รองชนะเลิศอันดับ 1 ประกวดออกแบบอินโฟกราฟิก สมัชชาสุขภาพแห่งชาติ","資訊圖表設計比賽 亞軍，泰國國家健康大會","国民保健総会 インフォグラフィックコンテスト 準優勝")},
+{y:"2026",g:"hipps",t:T("Selected for the High Performance and Potential System (HiPPS), cohort 22, fiscal year 2027, Office of the Permanent Secretary, Ministry of Public Health","ได้รับคัดเลือกเข้าสู่ระบบข้าราชการผู้มีผลสัมฤทธิ์สูง (HiPPS) รุ่นที่ 22 ประจำปีงบประมาณ 2570 สำนักงานปลัดกระทรวงสาธารณสุข","獲選泰國衛生部常務次長辦公室高績效人才制度（HiPPS）第22期（2027會計年度）","タイ保健省次官事務所のハイパフォーマンス人材制度（HiPPS）第22期（2027会計年度）に選抜")},
+{y:"2023",g:"jenesys",t:T("Thai youth delegate, JENESYS 2023 exchange for the 50th year of ASEAN–Japan friendship, Tokyo","ตัวแทนเยาวชนไทย โครงการ JENESYS 2023 ครบรอบ 50 ปีมิตรภาพอาเซียน–ญี่ปุ่น ณ กรุงโตเกียว","泰國青年代表，JENESYS 2023 東協—日本友好合作50週年交流計畫（東京）","JENESYS 2023（日ASEAN友好協力50周年）タイ青年代表として東京で交流")},
+{y:"2022",g:"dden",t:T("Outstanding Young Pharmacist, Association of Hospital Pharmacy (Thailand)","เภสัชกรดีเด่นรุ่นเยาว์ สมาคมเภสัชกรโรงพยาบาลแห่งประเทศไทย","傑出青年藥師獎，泰國醫院藥師協會","優秀若手薬剤師賞（タイ病院薬剤師協会）")},
+{y:"2022",g:"nha",t:T("First runner-up, infographic design contest, National Health Assembly","รองชนะเลิศอันดับ 1 ประกวดออกแบบอินโฟกราฟิก สมัชชาสุขภาพแห่งชาติ","資訊圖表設計比賽 亞軍，泰國國家健康大會","国民保健総会 インフォグラフィックコンテスト 準優勝")},
 {y:"2016",t:T("Second runner-up, infographic design contest, FDA Thailand","รองชนะเลิศอันดับ 2 ประกวดออกแบบอินโฟกราฟิก สำนักงานคณะกรรมการอาหารและยา","資訊圖表設計比賽 季軍，泰國食品藥物管理局","タイ食品医薬品局 インフォグラフィックコンテスト 3位")},
 {y:"",t:T("IC3 Digital Literacy Certification (GS5): Computing Fundamentals and Key Applications","ใบรับรอง IC3 Digital Literacy (GS5): Computing Fundamentals และ Key Applications","IC3 數位素養認證（GS5）：Computing Fundamentals、Key Applications","IC3デジタルリテラシー認定（GS5）：Computing Fundamentals・Key Applications")}
 ];
@@ -705,6 +714,7 @@ const shot=(g,i,label)=>{const it=IMGS[g][i];return `<button type="button" class
 const strip=g=>IMGS[g].map((_,i)=>shot(g,i)).join("");
 const $=id=>document.getElementById(id);
 let STATS_DONE=false;
+const mBtn=e=>{const g=e&&e.g&&IMGS[e.g];if(!g)return"";const v=g.some(x=>/\.mp4$|^yt:/.test(x[0]));return `<button type="button" class="mbtn" data-g="${e.g}" data-i="0"><span aria-hidden="true">${v?"▶":"📷"}</span> ${esc(L(v?UI.mediaV:UI.media))} · ${g.length}</button>`};
 function fitH1(){const h=document.querySelector("h1[data-k=headline]");if(!h||!h.querySelector(".hl1"))return;h.style.fontSize="";let fs=parseFloat(getComputedStyle(h).fontSize);let n=0;while(h.scrollWidth>h.clientWidth+1&&fs>24&&n++<40){fs-=1;h.style.fontSize=fs+"px"}}
 addEventListener("resize",()=>{clearTimeout(fitH1._t);fitH1._t=setTimeout(fitH1,120)});document.fonts&&document.fonts.ready.then(fitH1);
 function render(){
@@ -729,10 +739,10 @@ function render(){
   $("beyond").innerHTML=`${shot("hobby",0)}${FUN}<div class="in"><h3 class="sub" style="margin:0">${esc(L(UI.beyondH))}</h3><p>${esc(L(UI.beyondP))}</p></div>`;
   $("teamPic").innerHTML=shot("team",0);
   $("awdPics").innerHTML=strip("awards");$("talkPics").innerHTML=strip("talks");
-  $("tl").innerHTML=TL.map(e=>`<li class="${e.hot?"hot":""}"><span class="yr">${esc(yr(e.y))}${e.now?" – "+esc(L(UI.now)):""}</span><b>${esc(L(e.t))}</b><span>${esc(L(e.o))}</span>${e.a?`<span class="also">${esc(L(e.a))}</span>`:""}</li>`).join("");
-  const rows=a=>a.map(e=>`<li><span class="y">${esc(yr(e.y))}</span><span>${e.k?`<span class="kind">${esc(L(e.k))}</span>`:""}${esc(L(e.t))}</span></li>`).join("");
+  $("tl").innerHTML=TL.map(e=>`<li class="${e.hot?"hot":""}"><span class="yr">${esc(yr(e.y))}${e.now?" – "+esc(L(UI.now)):""}</span><b>${esc(L(e.t))}</b><span>${esc(L(e.o))}</span>${e.a?`<span class="also">${esc(L(e.a))}</span>`:""}${mBtn(e)}</li>`).join("");
+  const rows=a=>a.map(e=>`<li><span class="y">${esc(yr(e.y))}</span><span>${e.k?`<span class="kind">${esc(L(e.k))}</span>`:""}${esc(L(e.t))}${mBtn(e)}</span></li>`).join("");
   $("edu").innerHTML=rows(EDU);$("awd").innerHTML=rows(AWD);$("pres").innerHTML=rows(PRES);
-  const talk=a=>a.map(e=>`<li><span class="d">${esc(dt(e.d))}</span><div><b>${esc(L(e.t))}</b><span>${esc(L(e.v))}</span></div></li>`).join("");
+  const talk=a=>a.map(e=>`<li><span class="d">${esc(dt(e.d))}</span><div><b>${esc(L(e.t))}</b><span>${esc(L(e.v))}</span>${mBtn(e)}</div></li>`).join("");
   $("talkList").innerHTML=talk(TALKS);$("olderList").innerHTML=talk(OLDER);
   $("moreSum").textContent=`${L(UI.more)} (${OLDER.length})`;
   $("pub").innerHTML=`${esc(L(PUB))} <a href="https://he02.tci-thaijo.org/index.php/TJHP/article/view/272224" target="_blank" rel="noopener">${esc(L(UI.read))} →</a>`;
@@ -743,7 +753,11 @@ $("chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(
 $("copy").addEventListener("click",()=>{const b=$("copy");Promise.resolve().then(()=>navigator.clipboard.writeText("nattasitrx@gmail.com")).then(()=>{b.textContent=L(UI.copied);setTimeout(()=>b.textContent=L(UI.copy),1800)}).catch(()=>{})});
 let gId=null,gI=0;
 const lb=$("lb");
-function show(){const a=IMGS[gId],it=a[gI];$("lbImg").src=`img/${it[0]}.webp`;$("lbImg").alt=L(it[1]);$("lbCap").textContent=L(it[1]);$("lbN").textContent=a.length>1?`${gI+1} / ${a.length}`:"";$("lbPrev").hidden=$("lbNext").hidden=a.length<2}
+function show(){const a=IMGS[gId],it=a[gI],f=it[0],im=$("lbImg"),vd=$("lbVid"),yt=$("lbYt");
+ vd.pause();vd.hidden=yt.hidden=true;im.hidden=false;if(yt.src)yt.removeAttribute("src");
+ if(/^yt:/.test(f)){im.hidden=true;yt.hidden=false;yt.src=`https://www.youtube-nocookie.com/embed/${f.slice(3)}?rel=0`}
+ else if(/\.mp4$/.test(f)){im.hidden=true;vd.hidden=false;vd.src=`img/${f}`;vd.poster=it[2]?`img/${it[2]}.webp`:""}
+ else im.src=`img/${f}.webp`;$("lbImg").alt=L(it[1]);$("lbCap").textContent=L(it[1]);$("lbN").textContent=a.length>1?`${gI+1} / ${a.length}`:"";$("lbPrev").hidden=$("lbNext").hidden=a.length<2}
 function openG(id,i){gId=id;gI=i||0;show();try{lb.showModal()}catch(e){lb.setAttribute("open","")}}
 const step=d=>{if(!gId)return;const n=IMGS[gId].length;gI=(gI+d+n)%n;show()};
 document.addEventListener("scroll",e=>{const t=e.target;if(!t.classList||!t.classList.contains("trk"))return;const c=t.parentElement,i=Math.round(t.scrollLeft/t.clientWidth),n=t.children.length;c.querySelectorAll(".dots i").forEach((d,k)=>d.classList.toggle("on",k===i));c.querySelector(".count").textContent=(i+1)+"/"+n},true);
@@ -754,6 +768,7 @@ pm.addEventListener("pointerover",e=>{const i=pick(e);if(i>=0)pathHL(i)});pm.add
 rt.addEventListener("pointerover",e=>{const i=pick(e);if(i>=0)pathHL(i)});rt.addEventListener("pointerleave",()=>pathHL(-1));rt.addEventListener("click",e=>{const i=pick(e);if(i>=0)pathHL(i)})}
 $("lbPrev").addEventListener("click",()=>step(-1));$("lbNext").addEventListener("click",()=>step(1));
 $("lbClose").addEventListener("click",()=>lb.close());
+lb.addEventListener("close",()=>{$("lbVid").pause();$("lbYt").removeAttribute("src")});
 lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
 lb.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
 let x0=null;$("lbImg").addEventListener("pointerdown",e=>{x0=e.clientX});$("lbImg").addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)step(dx<0?1:-1);else step(1)});
