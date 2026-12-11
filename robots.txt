@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /chinese-words-i-learned-from-you/
+
+Sitemap: https://nattasitrx.github.io/sitemap.xml
